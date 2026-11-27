@@ -155,7 +155,11 @@
       footer: "TDMinfo er et hjelpemiddel og erstatter ikke klinisk vurdering eller laboratoriets svarkommentar. Kilder: OUS (interne referanser og Referanseområdeprosjektet 2005–2008) og AGNP-konsensusretningslinjene 2026 (Hart XM et al., Pharmacopsychiatry 2026;59:166–295). Ingen opplysninger lagres eller sendes – alt beregnes i nettleseren. Data oppdatert {d}.",
       themeAuto: "Tema: følger enheten", themeLight: "Tema: lyst", themeDark: "Tema: mørkt",
       tipRef: "OUS referanseområde", tipRingeT: "OUS ringegrense", tipToxT: "OUS toksisk område",
-      tipRefBody: "Basert på Referanseområdeprosjektet (10.–90. persentil ved vanlige doser).",
+      tipRefBody: "Basert på Referanseområdeprosjektet 2005–2008 (10.–90. persentil ved vanlige doser, rundet utover).",
+      tipRefLit: "Fra Referanseområdeprosjektet 2005–2008, men satt ut fra litteraturen og ikke ut fra egne målinger.",
+      tipRefOus: "Fra OUS sine interne referanser (ikke med i Referanseområdeprosjektet 2005–2008).",
+      tipRefOusProj: "OUS sitt eget område. Referanseområdeprosjektet 2005–2008 anga {r}.",
+      sRefSrc: "Kilde for referanseområdet",
       tipLevel: "Anbefalingsnivå for TDM", tipBasis: "Grunnlag",
       tipTimingBad: "Gjelder ikke for dette prøvetidspunktet.",
       noTrr: "AGNP angir ikke terapeutisk område for dette legemidlet.",
@@ -302,7 +306,11 @@
       footer: "TDMinfo is a support tool and does not replace clinical judgement or the laboratory's interpretive comment. Sources: OUS (internal references and the Reference Range Project 2005–2008) and the AGNP consensus guidelines 2026 (Hart XM et al., Pharmacopsychiatry 2026;59:166–295). No information is stored or sent – everything is calculated in the browser. Data updated {d}.",
       themeAuto: "Theme: follows device", themeLight: "Theme: light", themeDark: "Theme: dark",
       tipRef: "OUS reference range", tipRingeT: "OUS alert limit", tipToxT: "OUS toxic range",
-      tipRefBody: "Based on the Reference Range Project (10th–90th percentile at usual doses).",
+      tipRefBody: "Based on the Reference Range Project 2005–2008 (10th–90th percentile at usual doses, rounded outwards).",
+      tipRefLit: "From the Reference Range Project 2005–2008, but set from the literature rather than own measurements.",
+      tipRefOus: "From OUS internal references (not part of the Reference Range Project 2005–2008).",
+      tipRefOusProj: "OUS's own range. The Reference Range Project 2005–2008 gave {r}.",
+      sRefSrc: "Source of the reference range",
       tipLevel: "Level of recommendation for TDM", tipBasis: "Basis",
       tipTimingBad: "Not valid for this sampling time.",
       noTrr: "AGNP gives no therapeutic range for this drug.",
@@ -385,6 +393,12 @@
     return s.replace(/ /g, " ");
   }
   function cfmt(d, q, nmol) { return num(toDisp(d, q, nmol)) + " " + unitLabel(d); }
+  function refSrcTxt(d, q) {
+    var O = d.ous || {};
+    if (O.src === "lit") return t("tipRefLit");
+    if (O.src === "ous") return O.projRef ? fill(t("tipRefOusProj"), { r: rfmt(d, q, ousToN(d, O.projRef[0]), ousToN(d, O.projRef[1])) }) : t("tipRefOus");
+    return t("tipRefBody");
+  }
   function rfmt(d, q, lo, hi) { return num(toDisp(d, q, lo)) + "–" + num(toDisp(d, q, hi)) + " " + unitLabel(d); }
   function parseNum(s) { if (s == null) return null; s = String(s).trim().replace(/\s/g, "").replace(",", "."); if (s === "") return null; var v = Number(s); return isFinite(v) ? v : NaN; }
   function doseUnit(d) { return d.doseUnit === "mmol" ? "mmol" : "mg"; }
@@ -1168,6 +1182,7 @@
     var row = function (src, k, v) { return v == null || v === "" ? "" : "<tr><th>" + (src ? '<span class="badge-src ' + src + '">' + (src === "ous" ? "OUS" : "AGNP") + "</span>" : "") + esc(k) + "</th><td>" + esc(v) + "</td></tr>"; };
     var h = '<details class="card"><summary>' + t("sources") + " " + esc(dname(d)) + '</summary><table class="src-table">';
     h += row("ous", t("sRef") + (q === "sum" ? " (" + qtyLabel(d, q) + ")" : ""), rfmt(d, q, ousToN(d, O.ref[0]), ousToN(d, O.ref[1])));
+    h += row("ous", t("sRefSrc"), refSrcTxt(d, q));
     h += row("ous", t("sWin"), winTxtL(O.window || [12, 24]) + (O.windowTol != null ? " (± " + num(O.windowTol, 1) + ")" : ""));
     if (O.dose) h += row("ous", t("sDose"), num(O.dose[0]) + "–" + num(O.dose[1]) + " " + doseUnit(d));
     if (O.doseSpc) h += row(null, t("sDoseSpc"), num(O.doseSpc[0]) + "–" + num(O.doseSpc[1]) + " " + doseUnit(d));
@@ -1239,7 +1254,7 @@
     // Hovedspor
     var ty = trackY, th = trackH;
     s += '<rect x="' + L + '" y="' + ty + '" width="' + plotW + '" height="' + th + '" rx="8" style="fill:var(--zone-low)"/>';
-    var refTip = "<b>" + t("tipRef") + "</b>" + esc(rfmt(d, q, ref[0], ref[1])) + '<br><span class="muted">' + t("tipRefBody") + " " + t("sWin") + ": " + esc(winTxtL(O.window || [12, 24])) + (O.dose ? ". " + t("sDose") + ": " + O.dose[0] + "–" + O.dose[1] + " " + doseUnit(d) : "") + "</span>";
+    var refTip = "<b>" + t("tipRef") + "</b>" + esc(rfmt(d, q, ref[0], ref[1])) + '<br><span class="muted">' + esc(refSrcTxt(d, q)) + " " + t("sWin") + ": " + esc(winTxtL(O.window || [12, 24])) + (O.dose ? ". " + t("sDose") + ": " + O.dose[0] + "–" + O.dose[1] + " " + doseUnit(d) : "") + "</span>";
     s += '<rect x="' + XN(ref[0]) + '" y="' + ty + '" width="' + Math.max(2, XN(ref[1]) - XN(ref[0])) + '" height="' + th + '" style="fill:var(--zone-ref)"' + tip(refTip) + "/>";
     if (ringe != null) {
       var rEnd = tox != null && tox > ringe ? XN(tox) : L + plotW;

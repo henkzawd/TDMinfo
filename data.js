@@ -17,6 +17,10 @@
        antipsykotika): døgndoser (mg), antall prøver og 10-persentil/median/
        90-persentil (nmol/L) for summen, morstoffet og/eller metabolitten.
 
+   OUS-referanseområdets kilde (ous.src): utelatt = Referanseområdeprosjektet
+   (10.–90. persentil); "lit" = prosjektet, men satt ut fra litteraturen (TCA);
+   "ous" = OUS interne referanser (projRef = prosjektets område, om det finnes).
+
    Enheter:
      • Konsentrasjoner fra OUS er i nmol/L (litium mmol/L, lamotrigin µmol/L).
      • AGNP-tall er lagret slik de står i artikkelen (ng/mL, litium mmol/L,
@@ -43,7 +47,7 @@ window.TDM_DATA = {
         { key: "NOR", no: "Nortriptylin", en: "Nortriptyline", mw: 263.38, qcm: 100, metabolite: true }
       ],
       measure: "sum", sumLabel: { no: "Amitriptylin + nortriptylin", en: "Amitriptyline + nortriptyline" },
-      ous: { ref: [400, 900], dose: [25, 200], window: [12, 24], ringe: 1800, tox: 1800 },
+      ous: { src: "lit", ref: [400, 900], dose: [25, 200], window: [12, 24], ringe: 1800, tox: 1800 },
       agnp: { trr: [80, 200], of: "sum", time: [12, 12], ss: [4, 9], alert: 300, level: 1,
         basis: ["meta", "conc"],
         note: { no: "Basert på meta-analyse; sammenheng mellom konsentrasjon, effekt og (sentral og kardial) toksisitet er godt etablert.",
@@ -63,7 +67,7 @@ window.TDM_DATA = {
         { key: "HBUP", no: "Hydroksybupropion", en: "Hydroxybupropion", mw: 255.74, qcm: 400, metabolite: true }
       ],
       measure: "HBUP",
-      ous: { ref: [500, 4000], doseSpc: [150, 300], window: [12, 24], ringe: 8000, tox: 5000, fatal: 16000,
+      ous: { src: "ous", ref: [500, 4000], doseSpc: [150, 300], window: [12, 24], ringe: 8000, tox: 5000, fatal: 16000,
         note: { no: "Kun hydroksybupropion måles. Kramper beskrevet fra ca. 5000 nmol/L.", en: "Only hydroxybupropion is measured. Seizures reported from approx. 5000 nmol/L." } },
       agnp: { trr: [850, 1500], of: "HBUP", time: [24, 24], ss: [4, 10], alert: 1500, level: 2,
         basis: ["tdm"],
@@ -94,7 +98,7 @@ window.TDM_DATA = {
         { key: "DDOX", no: "Desmetyldoksepin", en: "N-desmethyldoxepin", mw: 265.35, qcm: 80, metabolite: true }
       ],
       measure: "sum", sumLabel: { no: "Doksepin + desmetyldoksepin", en: "Doxepin + N-desmethyldoxepin" },
-      ous: { ref: [180, 550], doseSpc: [30, 300], window: [12, 24], ringe: 1000, tox: 1800, fatal: 3600 },
+      ous: { src: "ous", ref: [180, 550], doseSpc: [30, 300], window: [12, 24], ringe: 1000, tox: 1800, fatal: 3600 },
       agnp: { trr: [50, 200], of: "sum", time: [12, 12], ss: [3, 4], alert: 300, level: 3, revised: true,
         basis: ["conc"],
         note: { no: "Område basert på studie av Leucht et al. (2021); varslingsgrensen er ekspertvurdering.",
@@ -119,7 +123,7 @@ window.TDM_DATA = {
       id: "escitalopram", no: "Escitalopram", en: "Escitalopram", group: "ad",
       analytes: [{ key: "ESC", no: "Escitalopram", en: "Escitalopram", mw: 324.39, qcm: 100 }],
       measure: "ESC",
-      ous: { ref: [25, 140], dose: [10, 30], window: [12, 24], ringe: 280 },
+      ous: { src: "ous", projRef: [20, 120], ref: [25, 140], dose: [10, 30], window: [12, 24], ringe: 280 },
       agnp: { trr: [20, 40], of: "ESC", time: [24, 24], ss: [6, 7], alert: 160, level: 2, revised: true,
         basis: ["meta", "pet"],
         note: { no: "Basert på systematisk oversikt med meta-analyse; nedre grense støttes av 80 % SERT-okkupans. Øvre grense er et terapeutisk maksimum, ikke en toleransegrense.",
@@ -174,7 +178,7 @@ window.TDM_DATA = {
         { key: "DKLO", no: "Desmetylklomipramin", en: "N-desmethylclomipramine", mw: 300.83, qcm: 80, metabolite: true }
       ],
       measure: "sum", sumLabel: { no: "Klomipramin + desmetylklomipramin", en: "Clomipramine + N-desmethylclomipramine" },
-      ous: { ref: [700, 1500], dose: [50, 250], window: [12, 24], ringe: 2000, tox: 1600, fatal: 3200 },
+      ous: { src: "lit", ref: [700, 1500], dose: [50, 250], window: [12, 24], ringe: 2000, tox: 1600, fatal: 3200 },
       agnp: { trr: [230, 570], of: "sum", time: [12, 12], ss: [8, 9], alert: 650, level: 1, revised: true,
         basis: ["conc"],
         note: { no: "Konsentrasjon–effekt godt etablert ved depresjon; bivirkninger mer sannsynlig over øvre grense. Varslingsgrense er ekspertvurdering.",
@@ -228,7 +232,7 @@ window.TDM_DATA = {
       id: "nortriptylin", no: "Nortriptylin", en: "Nortriptyline", group: "ad",
       analytes: [{ key: "NOR", no: "Nortriptylin", en: "Nortriptyline", mw: 263.38, qcm: 100 }],
       measure: "NOR",
-      ous: { ref: [200, 600], dose: [25, 150], window: [12, 24], ringe: 1200, tox: 1200 },
+      ous: { src: "lit", ref: [200, 600], dose: [25, 150], window: [12, 24], ringe: 1200, tox: 1200 },
       agnp: { trr: [70, 170], of: "NOR", time: [12, 12], ss: [4, 9], alert: 300, level: 1,
         basis: ["conc"],
         note: { no: "Sammenheng mellom konsentrasjon og klinisk effekt/bivirkninger er godt etablert.",
@@ -274,7 +278,7 @@ window.TDM_DATA = {
       id: "trimipramin", no: "Trimipramin", en: "Trimipramine", group: "ad",
       analytes: [{ key: "TRI", no: "Trimipramin", en: "Trimipramine", mw: 294.43, qcm: 100 }],
       measure: "TRI",
-      ous: { ref: [100, 800], doseSpc: [25, 400], window: [12, 24], ringe: 1600, tox: 2000, fatal: 5800 },
+      ous: { src: "ous", ref: [100, 800], doseSpc: [25, 400], window: [12, 24], ringe: 1600, tox: 2000, fatal: 5800 },
       agnp: { trr: [50, 500], of: "TRI", time: [12, 12], ss: [5, 5], alert: 600, level: 3, revised: true,
         basis: ["tdm"],
         note: { no: "God toleranse opp til 500 ng/mL hos PM; i tråd med data fra klinisk praksis (Reis et al. 2009). Varslingsgrense er ekspertvurdering.",
@@ -313,7 +317,7 @@ window.TDM_DATA = {
       id: "vortioksetin", no: "Vortioksetin", en: "Vortioxetine", group: "ad",
       analytes: [{ key: "VOR", no: "Vortioksetin", en: "Vortioxetine", mw: 298.45, qcm: 20 }],
       measure: "VOR",
-      ous: { ref: [20, 100], doseSpc: [5, 20], window: [12, 24], ringe: 200, tox: 270 },
+      ous: { src: "ous", ref: [20, 100], doseSpc: [5, 20], window: [12, 24], ringe: 200, tox: 270 },
       agnp: { trr: [10, 40], of: "VOR", time: [24, 24], ss: [14, 14], alert: 80, level: 2,
         basis: ["conc"],
         note: { no: "Basert på populasjons-PK/PD-analyse; 50 % av maksimal respons ved 25 ng/mL.",
@@ -363,7 +367,7 @@ window.TDM_DATA = {
       id: "brekspiprazol", no: "Brekspiprazol", en: "Brexpiprazole", group: "ap",
       analytes: [{ key: "BRE", no: "Brekspiprazol", en: "Brexpiprazole", mw: 433.57, qcm: 100 }],
       measure: "BRE",
-      ous: { ref: [50, 350], doseSpc: [1, 4], window: [12, 24], ringe: 600 },
+      ous: { src: "ous", ref: [50, 350], doseSpc: [1, 4], window: [12, 24], ringe: 600 },
       agnp: { trr: [30, 300], of: "BRE", time: [24, 24], ss: [10, 10], alert: 600, level: 3, revised: true,
         basis: ["pk"],
         note: { no: "Farmakokinetisk forventet område ved 2–4 mg/d. 90 % D2-okkupans rundt 70 ng/mL.",
@@ -411,7 +415,7 @@ window.TDM_DATA = {
         { key: "DDKAR", no: "Didesmetylkariprazin", en: "Didesmethylcariprazine", mw: 399.4, qcm: 50, metabolite: true }
       ],
       measure: "sum", sumLabel: { no: "Kariprazin + metabolitter", en: "Cariprazine + metabolites" },
-      ous: { ref: [20, 150], doseSpc: [1.5, 6], window: [12, 24], ringe: 300 },
+      ous: { src: "ous", ref: [20, 150], doseSpc: [1.5, 6], window: [12, 24], ringe: 300 },
       agnp: { trr: [4, 14], of: "KAR", time: [24, 24], ss: [10, 10], alert: 28, level: 3, revised: true,
         basis: ["pk"],
         note: { no: "Farmakokinetisk forventet område (middel ± SD) ved 3–10,5 mg/d. Gjelder kariprazin alene.",
@@ -493,7 +497,7 @@ window.TDM_DATA = {
       id: "lurasidon", no: "Lurasidon", en: "Lurasidone", group: "ap",
       analytes: [{ key: "LUR", no: "Lurasidon", en: "Lurasidone", mw: 492.68, qcm: 8 }],
       measure: "LUR",
-      ous: { ref: [5, 60], doseSpc: [18.5, 148], window: [12, 24], ringe: 120 },
+      ous: { src: "ous", ref: [5, 60], doseSpc: [18.5, 148], window: [12, 24], ringe: 120 },
       agnp: { trr: [10, 25], of: "LUR", time: [24, 24], ss: [4, 8], alert: 50, level: 3, revised: true,
         basis: ["pk"],
         note: { no: "Ingen studie har beskrevet sammenheng konsentrasjon–effekt. Opptaket påvirkes av mat.",
@@ -521,7 +525,7 @@ window.TDM_DATA = {
       id: "paliperidon", no: "Paliperidon", en: "Paliperidone", group: "ap",
       analytes: [{ key: "PAL", no: "Paliperidon", en: "Paliperidone", mw: 426.49, qcm: 100 }],
       measure: "PAL",
-      ous: { ref: [20, 120], doseSpc: [3, 12], window: [12, 24], ringe: 240, tox: 280 },
+      ous: { src: "ous", ref: [20, 120], doseSpc: [3, 12], window: [12, 24], ringe: 240, tox: 280 },
       agnp: { trr: [20, 60], of: "PAL", time: [24, 24], ss: [2, 4], alert: 80, level: 2,
         basis: ["tdm", "pet"],
         note: { no: "Fra retrospektiv studie av serumkonsentrasjoner og klinisk effekt; i tråd med PET (70–80 % D2-okkupans ved 24–36 ng/mL).",
