@@ -11,6 +11,11 @@ oppover der prøven plasseres sammen med:
 - valgfritt: AGNP 2026 sitt terapeutiske referanseområde, forventet område for
   dosen og AGNP sin varslingsgrense (kan hukes av på resultatsiden)
 
+Selve linjen med prøvesvaret står alltid øverst. Forventet område for dosen vises
+under, i én rad per prøve, med en strek som viser hvor prøven ligger. Grenser som
+ligger langt over resten (f.eks. AGNP sin varslingsgrense) vises som en pil med
+verdien ved enden av linjen, så det viktige området ikke blir presset sammen.
+
 Utfyllingen er laget for få tastetrykk: dagens dato er forhåndsvalgt, klokkeslett
 skrives som tall (f.eks. 830), siste dose antas tatt dagen før prøven (kan endres),
 og vanlige doser, tidspunkter og steady state-valg finnes som knapper. Nylig brukte
