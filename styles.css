@@ -146,8 +146,10 @@ a { color: var(--primary); }
 .with-unit .unit { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 13px; color: var(--text-muted); pointer-events: none; }
 .with-unit.narrow { max-width: 220px; }
 /* Dosefelt med doseforslag bak en liten knapp inni feltet */
-.with-unit.dose { width: 168px; max-width: 100%; }
-.with-unit.sugg .input { padding-right: 78px; }
+.with-unit.dose { width: calc(4.5ch + 12px + 48px); max-width: 100%; }
+.with-unit.dose.sugg { width: calc(4.5ch + 12px + 78px); }
+.with-unit.dose .input { padding-right: 48px; font-variant-numeric: tabular-nums; }
+.with-unit.sugg .input { padding-right: 78px !important; }
 .with-unit.sugg .unit { right: 42px; }
 .sugg-btn { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; display: grid; place-items: center; border: 0; border-radius: 8px; background: transparent; color: var(--text-muted); cursor: pointer; }
 .sugg-btn .ic { stroke: currentColor; stroke-width: 2; }
@@ -181,12 +183,12 @@ a { color: var(--primary); }
 
 /* Doseringsplan */
 .plan { display: grid; gap: 8px; justify-content: start; }
-.plan-row { display: grid; grid-template-columns: 168px auto 36px; gap: 8px; align-items: center; will-change: transform; }
+.plan-row { display: grid; grid-template-columns: auto auto 36px; gap: 8px; align-items: center; will-change: transform; }
 .plan-row .del-gap { width: 36px; }
 .icon-btn.sm { width: 36px; height: 36px; border-color: transparent; background: transparent; }
 .icon-btn.sm svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; }
 .icon-btn.sm:hover { background: var(--surface-2); }
-.plan-foot { max-width: 380px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 10px; }
+.plan-foot { max-width: 340px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 10px; }
 .daily { font-size: 14px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .daily b { color: var(--text); font-weight: 700; }
 .link-btn { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; padding: 6px 2px; color: var(--teal); font-weight: 600; font-size: 14px; cursor: pointer; border-radius: 8px; }

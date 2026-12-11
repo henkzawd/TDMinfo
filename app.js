@@ -657,7 +657,7 @@
     conc: '<path d="M12 3.5c3.2 4 5.5 7 5.5 10a5.5 5.5 0 0 1-11 0c0-3 2.3-6 5.5-10z"/>',
     plus: '<path d="M12 6v12M6 12h12"/>',
     x: '<path d="M7 7l10 10M17 7L7 17"/>',
-    sugg: '<path d="M7 10l5 5 5-5"/>'
+    sugg: '<path d="M9.5 18h5M10.5 21h3"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.1v.1h5v-.1c0-.8.4-1.5 1.1-2.1A6 6 0 0 0 12 3z"/>'
   };
   function pad2(n) { return (n < 10 ? "0" : "") + n; }
   function ic(k, cls) { return '<svg class="' + (cls || "ic") + '" viewBox="0 0 24 24" aria-hidden="true">' + IC[k] + "</svg>"; }
