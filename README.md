@@ -24,8 +24,6 @@ Skjemaet er delt i rolige kort som vises etter hverandre når legemiddel er valg
 
 - **Legemiddel**: søk eller velg et nylig brukt legemiddel. Legemiddelform
   (tabletter/depot) og formulering vises bare når det er aktuelt.
-- **Behandlingsvarighet**: valgfri dato for oppstart eller siste doseendring.
-  Brukes til å vurdere om steady state var nådd da prøven ble tatt.
 - **Dosering**: en doseringsplan med én rad per dose (dose og klokkeslett).
   Flere doser legges til med «+ Legg til dose», og radene sorteres etter
   klokkeslett når man er ferdig med en rad. Døgndosen regnes ut fortløpende.
@@ -35,6 +33,8 @@ Skjemaet er delt i rolige kort som vises etter hverandre når legemiddel er valg
 - **Prøve**: dato og klokkeslett for prøvetakingen (tid siden siste dose vises
   fortløpende) og målt konsentrasjon. Enheten kan byttes her, og verdier som
   allerede er skrevet inn regnes om.
+- **Behandlingsvarighet**: valgfri dato for oppstart eller siste doseendring.
+  Brukes til å vurdere om steady state var nådd da prøven ble tatt.
 
 Klokkeslett skrives i vanlige tidsfelt. Nylig brukte legemidler huskes i
 nettleseren på maskinen (ingen pasientdata).

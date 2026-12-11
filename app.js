@@ -971,10 +971,10 @@
       '<div class="summary-row"><div class="summary" id="psum' + i + '">' + planSummary(d, s) + '</div><button type="button" class="btn btn-ghost sm" data-act="editPlan" aria-expanded="' + !!s.editPlan + '">' + (s.editPlan ? t("donePlan") : t("editPlan")) + "</button></div>";
     if (s.editPlan) h += '<div class="plan-edit">' + formChoice(i) + (s.form === "depot" ? depotPlan(i) : planEditor(i)) + "</div>";
     h += "</div>";
-    h += '<div class="block">' + subHead("duration", t("cDur")) + durationFields(i) + "</div>";
     h += '<div class="block">' + subHead("last", s.form === "depot" ? t("lastInj") : t("lastH")) + (s.form === "depot" ? injBlock(i) : lastBlock(i)) + "</div>";
     h += '<div class="block">' + subHead("clock", t("sampleTimeH")) + sampleTimeFields(i) + "</div>";
     h += '<div class="block">' + subHead("conc", t("concH")) + concFields(i) + "</div>";
+    h += '<div class="block">' + subHead("duration", t("cDur")) + durationFields(i) + "</div>";
     return h + "</section>";
   }
 
@@ -992,7 +992,6 @@
     if (d) {
       var s = S.samples[0];
       h += '<div class="rest">';
-      h += '<section class="card" data-sample="0">' + cardHead("duration", t("cDur")) + durationFields(0) + "</section>";
       h += '<section class="card" data-sample="0">' + cardHead("dosing", t("cDosing"));
       if (s.form === "depot") h += '<div class="block">' + depotPlan(0) + '</div><div class="block">' + subHead("last", t("lastInj")) + injBlock(0) + "</div>";
       else h += '<div class="block">' + subHead("plan", t("planH")) + planEditor(0) + '</div><div class="block">' + subHead("last", t("lastH")) + lastBlock(0) + "</div>";
@@ -1000,6 +999,7 @@
       h += '<section class="card" data-sample="0">' + cardHead("sample", t("cSample")) +
         '<div class="block">' + subHead("clock", t("sampleTimeH")) + sampleTimeFields(0) + "</div>" +
         '<div class="block">' + subHead("conc", t("concH"), unitSeg()) + concFields(0) + "</div></section>";
+      h += '<section class="card" data-sample="0">' + cardHead("duration", t("cDur")) + durationFields(0) + "</section>";
       if (S.samples.length > 1) h += prevCard(1);
       else h += '<button type="button" class="add-card" data-act="compareAdd">' + ic("plus", "ic sm") + t("compare") + "</button>";
       h += '<div class="actions"><button type="button" class="btn btn-ghost" data-act="reset">' + t("reset") + '</button><button type="button" class="btn btn-primary" data-act="submit">' + t("show") + "</button></div>";
