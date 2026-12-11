@@ -1451,7 +1451,7 @@
      Øverst prøvemarkører, så referanse-/terapeutisk område, så doseavhengige
      områder gruppert per prøve. Grenser vises som smale markører.
      ------------------------------------------------------------------ */
-  var CH = { lane: 22, limLane: 15, bar: 12, gap: 8, padR: 16 };
+  var CH = { lane: 36, limLane: 15, bar: 12, gap: 14, padR: 16, row: 42, pill: 18 };
   var chartState = null, chartUid = 0, measureCtx = null, chartFont = "";
   function niceStep(range, target) {
     var raw = range / target, mag = Math.pow(10, Math.floor(Math.log10(raw))), n = raw / mag;
@@ -1642,8 +1642,8 @@
     var x0 = 6;
     if (!narrow) {
       var lw = 0;
-      allRows.forEach(function (r) { lw = Math.max(lw, textW(r.name, 12.5, 600), textW(rng(r), 12, 400)); if (r.bad && r.bad.length) lw = Math.max(lw, textW(badTxt(r), 11.5, 600)); });
-      marks.forEach(function (m) { lw = Math.max(lw, textW(laneLbl(m), 12.5, 600) + 6 + textW(num(Dp(m.v)) + "  ", 12, 400)); });
+      allRows.forEach(function (r) { lw = Math.max(lw, textW(r.name, 12.5, 600)); if (r.bad && r.bad.length) lw = Math.max(lw, textW(badTxt(r), 11.5, 600) + 14); });
+      marks.forEach(function (m) { lw = Math.max(lw, textW(laneLbl(m), 12.5, 600)); });
       if (lw + 24 > W * 0.42) narrow = true;
       else x0 = Math.round(Math.max(140, lw + 24));
     }
@@ -1657,7 +1657,10 @@
     }
 
     // Loddrett oppsett
-    var y = 4, s = "", labs = "";
+    var y = 4, s = "", labs = "", pills = [];
+    // Tall i kompakte piller (HTML-lag over grafen, med uskarp bakgrunn)
+    function pill(x, cy, txt, anchor, cls) { pills.push('<span class="vpill ' + (cls || "") + " " + anchor + '" style="left:' + x + "px;top:" + (cy - CH.pill / 2) + 'px">' + txt + "</span>"); }
+    function pillW(txt, big) { return textW(txt, big ? 12.5 : 11.5, big ? 700 : 600) + 12; }
     var limIn = vis.filter(function (L) { return !L.off; });
     limIn.forEach(function (L) { L.x = XN(L.n); L.txt = L.label + " " + num(Dp(L.n)); L.w = textW(L.txt, 11, 600); });
     limIn.sort(function (a, b) { return a.x - b.x; });
@@ -1670,33 +1673,31 @@
     });
     var labTop = y;
     if (nLanes) y += nLanes * CH.limLane + 4;
-    marks.forEach(function (m) { m.cy = y + CH.lane / 2; y += CH.lane; });
-    y += 4;
+    marks.forEach(function (m) { m.cy = y + CH.lane - 9; y += CH.lane; });
+    y += 8;
     var rowsTop = y;
     function layRow(r) {
       r.y = y;
       var note = badTxt(r);
+      r.lines = [[r.name, ""]];
+      if (note) r.lines.push(["!", note]);
       if (narrow) {
-        var one = textW(r.name, 12.5, 600) + 8 + textW(rng(r), 12, 400) <= W - 12;
-        r.lines = [[r.name, one ? rng(r) : ""]];
-        if (!one) r.lines.push(["", rng(r)]);
-        if (note) r.lines.push(["!", note]);
-        r.cy = y + r.lines.length * 15 + 9;
-        r.h = r.lines.length * 15 + 20;
+        r.cy = y + r.lines.length * 15 + 14;
+        r.h = r.lines.length * 15 + 30;
+        r.ly = y + 13;
       } else {
-        r.lines = [[r.name, ""], ["", rng(r)]];
-        if (note) r.lines.push(["!", note]);
-        r.h = Math.max(38, r.lines.length * 14.5 + 10);
-        r.cy = y + Math.min(r.h / 2, 19);
+        r.cy = y + CH.row / 2;
+        r.h = CH.row + (note ? 12 : 0);
+        r.ly = r.cy + 4.5 - (note ? 6 : 0);
       }
       y += r.h;
     }
     g.top.forEach(layRow);
     var divY = null;
     blocks.forEach(function (b, k) {
-      if (k === 0) { if (g.top.length) { y += CH.gap; divY = y; y += CH.gap + 2; } }
-      else y += 6;
-      b.capY = y + 12; y += 20; b.y0 = y;
+      if (k === 0) { if (g.top.length) { y += CH.gap; divY = y; y += CH.gap + 4; } else y += 6; }
+      else y += 14;
+      b.capY = y + 12; y += 18; b.y0 = y;
       b.rows.forEach(layRow);
       b.y1 = y;
     });
@@ -1708,9 +1709,9 @@
 
     // Rader
     function rowSvg(r) {
-      var o = "", ly = r.y + 14;
+      var o = "", ly = r.ly;
       r.lines.forEach(function (ln, k) {
-        var yy = ly + k * (narrow ? 15 : 14.5);
+        var yy = ly + k * (narrow ? 15 : 14);
         if (ln[0] === "!") labs += T(0, yy, "⚠\uFE0E " + ln[1], "lw");
         else if (narrow && ln[0] && ln[1]) labs += '<text x="0" y="' + yy + '"><tspan class="lb">' + esc(ln[0]) + '</tspan><tspan class="lr" dx="8">' + esc(ln[1]) + "</tspan></text>";
         else if (ln[0]) labs += T(0, yy, ln[0], "lb");
@@ -1726,9 +1727,19 @@
       var bad = r.bad && r.bad.length;
       o += '<rect class="bar ' + r.tone + " " + r.src + (bad ? " bad" : "") + '" x="' + a + '" y="' + by + '" width="' + (b - a) + '" height="' + CH.bar + '" rx="3"/>';
       if (bad) o += '<rect class="hatch" x="' + a + '" y="' + by + '" width="' + (b - a) + '" height="' + CH.bar + '" rx="3" fill="url(#h' + uid + ')"/>';
+      rangePills(a, b, r);
       if (r.med != null) { var mx = XN(r.med); o += '<line class="med" x1="' + mx + '" x2="' + mx + '" y1="' + (by - 2) + '" y2="' + (by + CH.bar + 2) + '"/>'; }
       o += '<rect x="0" y="' + r.y + '" width="' + W + '" height="' + r.h + '" fill="transparent"' + tip(r.tip + (bad ? "<br><b>" + esc(badTxt(r)) + "</b>" : "")) + "/>";
       return o;
+    }
+    // Nedre grense til venstre og øvre til høyre for stolpen; samlet når det ikke er plass
+    function rangePills(a, b, r) {
+      var lo = num(Dp(r.lo)), hi = num(Dp(r.hi)), both = lo + "–" + hi, gap = 5, minL = narrow ? 0 : x0 - 4;
+      var wl = pillW(lo), wh = pillW(hi), wb = pillW(both);
+      if (a - gap - wl >= minL && b + gap + wh <= W) { pill(a - gap, r.cy, esc(lo), "end"); pill(b + gap, r.cy, esc(hi), "start"); }
+      else if (b + gap + wb <= W) pill(b + gap, r.cy, esc(both), "start");
+      else if (a - gap - wb >= minL) pill(a - gap, r.cy, esc(both), "end");
+      else pill((a + b) / 2, r.cy, esc(both), "mid");
     }
     g.top.forEach(function (r) { s += rowSvg(r); });
     blocks.forEach(function (b) {
@@ -1748,16 +1759,9 @@
     });
 
     // Prøvemarkører: loddrett linje gjennom radene, prikk og analytisk variasjon
-    // Gjennom en annen prøves doseavhengige rader tegnes linjen svakt
     marks.forEach(function (m) {
-      var x = XN(m.v), cls = "mline" + (m.i ? " prev" : ""), y0 = m.cy;
-      var seg = function (a, b, c) { return b > a ? '<line class="' + c + '" x1="' + x + '" x2="' + x + '" y1="' + a + '" y2="' + b + '"/>' : ""; };
-      blocks.forEach(function (b) {
-        if (b.i === m.i) return;
-        var top = b.capY - 14;
-        s += seg(y0, top, cls) + seg(top, b.y1, cls + " faint"); y0 = b.y1;
-      });
-      s += seg(y0, axY, cls);
+      var x = XN(m.v);
+      s += '<line class="mline' + (m.i ? " prev" : "") + '" x1="' + x + '" x2="' + x + '" y1="' + m.cy + '" y2="' + axY + '"/>';
     });
     marks.forEach(function (m) {
       var x = XN(m.v), cy = m.cy;
@@ -1773,7 +1777,10 @@
         (m.loq ? "<br>" + esc(t("loqShort")) : m.cv != null ? "<br>" + esc(fill(t("cvRange"), { cv: num(m.cv, 0), lo: num(Dp(m.lo)), hi: num(Dp(m.hi)) })) + " " + unitLabel(d) : "");
       s += '<circle class="' + (m.i ? "mk-hollow" : "mk-fill") + ' dot" cx="' + x + '" cy="' + cy + '" r="' + (m.i ? 4.6 : 5.5) + '"/>';
       s += '<circle cx="' + x + '" cy="' + cy + '" r="11" fill="transparent"' + tip(tipM) + "/>";
-      if (!narrow) labs += '<text x="0" y="' + (cy + 4.5) + '"><tspan class="lb">' + esc(laneLbl(m)) + '</tspan><tspan class="lr" dx="6">' + (m.loq ? "&lt; " : "") + esc(num(Dp(m.v))) + "</tspan></text>";
+      if (!narrow) labs += T(0, cy + 4.5, laneLbl(m), "lb");
+      // Målt verdi rett over prikken
+      var vt = (m.loq ? "< " : "") + num(Dp(m.v)), vw = pillW(vt, true), px = Math.min(Math.max(x, vw / 2), W - vw / 2);
+      pill(px, cy - 16, esc(vt), "mid", "val");
     });
 
     s += '<g class="labs">' + labs + "</g>";
@@ -1788,7 +1795,8 @@
 
     var aria = [t("timeline") + " (" + unitLabel(d) + ")"].concat(marks.map(function (m) { return (cmp ? smpTag(m.i) : t("measuredLbl")) + " " + (m.loq ? "< " : "") + num(Dp(m.v)); }), allRows.map(function (r) { return r.name + " " + rng(r); }), limIn.map(function (L) { return L.txt; })).join("; ");
     wrap.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + esc(aria) + '">' +
-      '<defs><pattern id="h' + uid + '" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" class="hatch-line"/></pattern></defs>' + s + "</svg>";
+      '<defs><pattern id="h' + uid + '" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" class="hatch-line"/></pattern></defs>' + s + "</svg>" +
+      '<div class="vpills" aria-hidden="true">' + pills.join("") + "</div>";
     wrap._tips = tips;
 
     var off = vis.filter(function (L) { return L.off; });

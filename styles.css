@@ -350,7 +350,11 @@ a { color: var(--primary); }
 .lim.dash { stroke-dasharray: 4 3; }
 .mline { stroke: var(--mk); stroke-width: 1.25; stroke-opacity: .7; }
 .mline.prev { stroke-dasharray: 3 3; }
-.mline.faint { stroke-opacity: .16; }
+.vpills { position: absolute; inset: 0; pointer-events: none; }
+.vpill { position: absolute; height: 18px; line-height: 18px; padding: 0 6px; border-radius: 6px; white-space: nowrap; font-size: 11.5px; font-weight: 600; color: var(--text-muted); font-variant-numeric: tabular-nums; background: color-mix(in srgb, var(--surface) 70%, transparent); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.vpill.end { transform: translateX(-100%); }
+.vpill.mid { transform: translateX(-50%); }
+.vpill.val { font-size: 12.5px; font-weight: 700; color: var(--text); }
 .whisk { stroke: var(--mk); stroke-width: 1.5; }
 .arrow { fill: none; stroke: var(--mk); stroke-width: 1.5; stroke-linejoin: round; }
 .offscale { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 6px 0 0; font-size: 12.5px; color: var(--text-muted); }
