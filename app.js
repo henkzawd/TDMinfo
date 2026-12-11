@@ -99,6 +99,7 @@
       ssH: "Steady state", ssQ: "Har pasienten fått samme dosering lenge nok til å nå steady state?",
       ssExpD: "Forventet tid til steady state for {x}: {s} døgn.", ssExpNone: "Forventet tid til steady state er ikke kjent for dette legemidlet.",
       ssStableL: "Stabil dosering over tilstrekkelig tid", ssRecentL: "Nylig oppstart eller doseendring", ssUnknownL: "Ukjent",
+      ssStableD: "Samme dosering i minst {n} døgn før prøven", ssStableDNoExp: "Samme dosering lenge nok til å nå steady state", ssRecentD: "Oppgi dato, så vurderes det om steady state er nådd", ssUnknownD: "Prøven kan da ikke sammenlignes direkte med områdene",
       ssStable: "Oppgitt stabil dosering over tilstrekkelig tid (forventet tid til steady state: {s} døgn).", ssStableNoExp: "Oppgitt stabil dosering over tilstrekkelig tid.",
       ssUnknown: "Det er ukjent om steady state er nådd (forventet tid til steady state: {s} døgn).", ssUnknownNoExp: "Det er ukjent om steady state er nådd.",
       ssLiveNot: "trolig ikke nådd", ssLiveMaybe: "muligens ikke nådd", ssLiveOk: "trolig nådd",
@@ -287,6 +288,7 @@
       ssH: "Steady state", ssQ: "Has the patient been on the same dosing long enough to reach steady state?",
       ssExpD: "Expected time to steady state for {x}: {s} days.", ssExpNone: "The expected time to steady state is not known for this drug.",
       ssStableL: "Stable dosing for a sufficient time", ssRecentL: "Recent start or dose change", ssUnknownL: "Unknown",
+      ssStableD: "Same dosing for at least {n} days before the sample", ssStableDNoExp: "Same dosing long enough to reach steady state", ssRecentD: "Enter the date to assess whether steady state was reached", ssUnknownD: "The sample then cannot be compared directly with the ranges",
       ssStable: "Stable dosing for a sufficient time was reported (expected time to steady state: {s} days).", ssStableNoExp: "Stable dosing for a sufficient time was reported.",
       ssUnknown: "It is unknown whether steady state has been reached (expected time to steady state: {s} days).", ssUnknownNoExp: "It is unknown whether steady state has been reached.",
       ssLiveNot: "probably not reached", ssLiveMaybe: "possibly not reached", ssLiveOk: "probably reached",
@@ -970,9 +972,13 @@
     var d = drug(), s = S.samples[i], ss = ssExpected(d, s);
     var h = '<p class="ss-q">' + t("ssQ") + "</p>" +
       '<p class="hint ss-exp">' + (ss ? fill(t("ssExpD"), { x: dname(d).toLowerCase(), s: rangeTxt(ss) }) : t("ssExpNone")) + "</p>" +
-      '<div class="field">' + seg("opts stack" + (errs(i).ssMode ? " invalid" : ""), t("ssH"), ["stable", "recent", "unknown"].map(function (k) {
-        return { act: "ssMode", v: k, on: s.ssMode === k, html: t("ss" + k.charAt(0).toUpperCase() + k.slice(1) + "L") };
-      })) + errLine(i, "ssMode") + "</div>";
+      '<div class="field"><div class="radio-list' + (errs(i).ssMode ? " invalid" : "") + '" role="radiogroup" aria-label="' + esc(t("ssQ")) + '">' +
+      ["stable", "recent", "unknown"].map(function (k) {
+        var K = k.charAt(0).toUpperCase() + k.slice(1), on = s.ssMode === k;
+        var desc = k === "stable" ? (ss ? fill(t("ssStableD"), { n: num(ss[1]) }) : t("ssStableDNoExp")) : t("ss" + K + "D");
+        return '<button type="button" class="ropt" role="radio" aria-checked="' + on + '" data-act="ssMode" data-v="' + k + '"><span class="rdot" aria-hidden="true"></span>' +
+          '<span class="rtxt"><span class="rl">' + t("ss" + K + "L") + "</span><small>" + esc(desc) + "</small></span></button>";
+      }).join("") + "</div>" + errLine(i, "ssMode") + "</div>";
     if (s.ssMode === "recent") h += dateInput(i, "startDate", t("startLbl")) + errLine(i, "startReq") + '<div class="live-row" id="ss' + i + '">' + ssLive(d, s) + "</div>";
     else h += '<div class="live-row" id="ss' + i + '"></div>';
     return h;

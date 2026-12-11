@@ -492,5 +492,16 @@ input[type="time"]::-webkit-date-and-time-value, input[type="date"]::-webkit-dat
 .tox-line { margin: 0 0 4px; font-size: 13px; color: var(--text-muted); }
 .ss-q { margin: 0 0 2px; font-weight: 600; font-size: 14.5px; }
 .ss-exp { margin: 0 0 10px; }
-.seg.opts.invalid { box-shadow: 0 0 0 1.5px var(--err); }
-@media (max-width: 560px) { .seg.opts.stack { display: flex; flex-direction: column; align-items: stretch; width: 100%; } .seg.opts.stack button { text-align: left; } }
+.radio-list { display: flex; flex-direction: column; max-width: 480px; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--surface); }
+.radio-list.invalid { border-color: var(--err); box-shadow: 0 0 0 1px var(--err); }
+.ropt { display: flex; align-items: flex-start; gap: 12px; width: 100%; padding: 11px 14px; border: 0; background: transparent; text-align: left; font: inherit; color: var(--text); cursor: pointer; }
+.ropt + .ropt { border-top: 1px solid var(--border); }
+.ropt:hover { background: var(--surface-2); }
+.ropt[aria-checked="true"] { background: color-mix(in srgb, var(--primary) 7%, var(--surface)); }
+.rdot { flex: none; width: 18px; height: 18px; margin-top: 1px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--text-muted) 70%, transparent); background: var(--surface); transition: border-color .12s, box-shadow .12s; }
+.ropt[aria-checked="true"] .rdot { border-color: var(--primary); box-shadow: inset 0 0 0 3px var(--surface), inset 0 0 0 9px var(--primary); }
+.rtxt { display: flex; flex-direction: column; gap: 1px; }
+.rl { font-size: 14.5px; font-weight: 600; }
+.rtxt small { font-size: 12.5px; color: var(--text-muted); }
+.ropt:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+@media (prefers-reduced-motion: reduce) { .rdot { transition: none; } }
