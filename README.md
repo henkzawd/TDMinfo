@@ -33,8 +33,9 @@ Skjemaet er delt i rolige kort som vises etter hverandre når legemiddel er valg
 - **Prøve**: dato og klokkeslett for prøvetakingen (tid siden siste dose vises
   fortløpende) og målt konsentrasjon. Enheten kan byttes her, og verdier som
   allerede er skrevet inn regnes om.
-- **Behandlingsvarighet**: valgfri dato for oppstart eller siste doseendring.
-  Brukes til å vurdere om steady state var nådd da prøven ble tatt.
+- **Behandlingsvarighet**: man velger aktivt mellom «Stabil dosering over
+  tilstrekkelig tid», «Nylig oppstart eller doseendring» (med dato) og «Ukjent».
+  Forventet tid til steady state for legemidlet vises som hjelp.
 
 Klokkeslett skrives i vanlige tidsfelt. Nylig brukte legemidler huskes i
 nettleseren på maskinen (ingen pasientdata).
@@ -45,6 +46,16 @@ sammen. Med like store doser til jevne tider blir svaret det samme som før.
 Beregningen vises ikke når siste inntak avviker mer enn én time fra planen,
 når steady state trolig ikke er nådd, eller når prøven er tatt for tidlig eller
 for sent i forhold til dosen.
+
+**Tolkningsgrunnlaget vurderes først.** Er prøven tatt utenfor anbefalt tid,
+eller er steady state ikke sikkert nådd, vises kortet «Begrenset
+tolkningsgrunnlag» før grafen. Kortet forklarer hva som ikke er oppfylt, for
+hvilken prøve og hvilke områder. Brukeren kan gå tilbake eller velge «Jeg
+forstår – vis likevel». Etter det står et varsel over grafen, berørte områder er
+skravert, og berørte vurderingsbokser viser «Kan ikke vurderes direkte».
+Bekreftelsen gjelder bare den aktuelle prøven og må gjøres på nytt hvis
+opplysningene endres. Målt konsentrasjon og overskridelser av ringe-, toksisk-
+og varslingsgrenser vises alltid, også før bekreftelsen.
 
 Under grafen kommer vurderingen som fargede bokser (prøvetidspunkt,
 referanseområde, dose, toksisitet, steady state og eventuelt metabolitt/morstoff).

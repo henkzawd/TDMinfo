@@ -466,3 +466,31 @@ input[type="time"]::-webkit-date-and-time-value, input[type="date"]::-webkit-dat
 .err-text.right { text-align: right; }
 .timeline-wrap .labs text { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
 .timeline-wrap .labs circle { stroke-width: 2; }
+.sumline.grey { background: var(--surface-2); } .sumline.grey .dot { background: var(--text-muted); }
+
+/* ---------- Tolkningsgrunnlag ---------- */
+.basis-card { border-color: color-mix(in srgb, var(--warn) 30%, var(--border)); }
+.basis-card .card-head h2 .ic { stroke: var(--warn); }
+.b-intro { margin: 0 0 14px; color: var(--text); max-width: 62ch; }
+.b-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.b-item { display: grid; grid-template-columns: 38px 1fr; gap: 12px; align-items: start; padding: 12px; border-radius: 12px; background: var(--surface-2); }
+.b-ic { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: var(--warn-bg); }
+.b-ic .ic { stroke: var(--warn); width: 20px; height: 20px; }
+.b-t { margin: 0; font-weight: 650; font-size: 15px; }
+.b-d { margin: 2px 0 6px; font-size: 14px; color: var(--text-muted); font-variant-numeric: tabular-nums; max-width: 62ch; }
+.b-areas { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-size: 12.5px; }
+.b-areas-k { color: var(--text-muted); }
+.b-area { padding: 1px 8px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); }
+.b-smp { display: inline-flex; align-items: center; gap: 5px; margin-bottom: 2px; font-size: 12.5px; font-weight: 600; color: var(--text-muted); }
+.b-advice { margin: 16px 0 4px; font-weight: 600; max-width: 62ch; }
+.b-always { margin: 0; font-size: 13.5px; color: var(--text-muted); max-width: 62ch; }
+.basis-card .actions { margin-top: 18px; }
+.b-banner { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 14px; padding: 10px 14px; border-radius: 10px; background: var(--warn-bg); font-size: 13.5px; }
+.b-banner .ic { stroke: var(--warn); margin-top: 1px; }
+.b-banner ul { margin: 2px 0 4px; padding-left: 18px; }
+.b-banner p { margin: 0; color: var(--text-muted); }
+.tox-line { margin: 0 0 4px; font-size: 13px; color: var(--text-muted); }
+.ss-q { margin: 0 0 2px; font-weight: 600; font-size: 14.5px; }
+.ss-exp { margin: 0 0 10px; }
+.seg.opts.invalid { box-shadow: 0 0 0 1.5px var(--err); }
+@media (max-width: 560px) { .seg.opts.stack { display: flex; flex-direction: column; align-items: stretch; width: 100%; } .seg.opts.stack button { text-align: left; } }

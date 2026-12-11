@@ -26,7 +26,7 @@
       form: "Legemiddelform", tablet: "Tabletter / kapsler", depot: "Depotinjeksjon",
       formulation: "Formulering",
       cDur: "Behandlingsvarighet", cDosing: "Dosering", cSample: "Prøve", cPrev: "Tidligere prøve",
-      startLbl: "Dato for oppstart eller siste doseendring", startHint: "Brukes til å vurdere om steady state var nådd da prøven ble tatt.",
+      startLbl: "Dato for oppstart eller siste doseendring",
       ssDays: "{d} døgn før prøvetaking", ssExp: "steady state ventes etter {s} døgn",
       planH: "Doseringsplan", doseLbl: "Dose", clockLbl: "Klokkeslett", addDose: "Legg til dose", removeDose: "Fjern dose", dailyDose: "Døgndose",
       railDose: "Dose", railSample: "Prøvetaking", planFirst: "Fyll inn dose og klokkeslett i planen først.", planEmpty: "Ingen doser fylt inn",
@@ -42,7 +42,7 @@
       show: "Vis resultat", edit: "Endre opplysninger", reset: "Nullstill",
       units: "Enhet",
       req: "Fyll inn feltene som er markert.",
-      err: { plan: "Fyll inn dose og klokkeslett.", order: "Prøven må være tatt etter siste dose.", startDate: "Datoen er etter prøvetakingen.", injOrder: "Injeksjonen må være gitt før prøven ble tatt." },
+      err: { plan: "Fyll inn dose og klokkeslett.", order: "Prøven må være tatt etter siste dose.", startDate: "Datoen er etter prøvetakingen.", startReq: "Oppgi dato for oppstart eller siste doseendring.", ssMode: "Velg ett av alternativene.", injOrder: "Injeksjonen må være gitt før prøven ble tatt." },
       tiles: {
         time: "Prøvetidspunkt", ref: "Referanseområde", dose: "Dose", tox: "Toksisitet", ss: "Steady state", mpr: "Metabolitt/morstoff", cmp: "Endring fra forrige prøve"
       },
@@ -50,10 +50,10 @@
       assessNew: "Vurdering", assessPrev: "Vurdering – forrige prøve", tapHint: "Trykk på en boks for detaljer.",
       st: {
         timeOk: "Passer ({h})", timeAgnp: "Passer ikke med AGNP ({h})", timeBad: "Utenfor anbefalt tidspunkt ({h})",
-        refIn: "Innenfor {r}", refAbove: "Over {r}", refBelow: "Under {r}", refNear: "Nær grensen ({r})", refTiming: "Innenfor, men usikkert tidspunkt",
-        toxOk: "Under ringegrensen", toxRinge: "Over ringegrensen", toxTox: "I toksisk område", toxNone: "Ingen OUS-grense angitt",
-        doseOk: "Vanlig for dosen", doseAbove: "Høyere enn vanlig for dosen", doseBelow: "Lavere enn vanlig for dosen", doseNa: "Ikke tilgjengelig", doseAgnp: "Avvik fra AGNP-forventning", doseTiming: "Vanlig for dosen, men usikkert tidspunkt",
-        ssOk: "Trolig nådd", ssMaybe: "Muligens ikke nådd", ssNot: "Trolig ikke nådd", ssNa: "Ikke vurdert (dato mangler)",
+        refIn: "Innenfor {r}", refAbove: "Over {r}", refBelow: "Under {r}", refNear: "Nær grensen ({r})",
+        toxLimit: "Grense overskredet", toxRinge: "Over ringegrensen", toxTox: "I toksisk område", toxNone: "Ingen OUS-grense angitt",
+        doseOk: "Vanlig for dosen", doseAbove: "Høyere enn vanlig for dosen", doseBelow: "Lavere enn vanlig for dosen", doseNa: "Ikke tilgjengelig", doseAgnp: "Avvik fra AGNP-forventning",
+        ssOk: "Trolig nådd", ssMaybe: "Muligens ikke nådd", ssNot: "Trolig ikke nådd", ssNa: "Ukjent", limited: "Kan ikke vurderes direkte", trrIn: "AGNP: innenfor {r}", trrAbove: "AGNP: over {r}", trrBelow: "AGNP: under {r}", toxNoHit: "Ingen grense overskredet", mprLimited: "Forhold {v} – kan ikke vurderes direkte",
         mprOk: "Normalt forhold ({v})", mprOut: "Utenfor normalt ({v})", mprNa: "Ikke vurdert",
         cmpOk: "{p} · i tråd med dosen", cmpWarn: "{p} · bør vurderes", cmpNa: "Kan ikke vurderes", cmpWithin: "{p} · kan skyldes målevariasjon", cmpLarger: "{p} · større enn målevariasjon"
       },
@@ -72,8 +72,39 @@
       agnpTrrShort: "AGNP terapeutisk område", agnpDrrShort: "AGNP forventet for dose", agnpAlertShort: "AGNP varslingsgrense",
       timeline: "Konsentrasjon", interpretation: "Vurdering", comparison: "Sammenlikning av prøvene", sources: "Verdier og kilder for",
       legNew: "Ny prøve", legPrev: "Forrige prøve", rowExpected: "forventet ved {dose}",
+      // Tolkningsgrunnlag
+      bTitle: "Begrenset tolkningsgrunnlag",
+      bIntro: "Opplysningene om prøven oppfyller ikke alle forutsetningene for å sammenligne konsentrasjonen direkte med områdene.",
+      bAdvice: "Resultatet bør derfor ikke brukes som grunnlag for dosejustering ved direkte sammenligning med disse områdene. Selve analyseresultatet er ikke berørt.",
+      bAlways: "Målt konsentrasjon og overskridelser av ringe-, toksisk- og varslingsgrenser vises uansett.",
+      bBack: "Tilbake til opplysningene", bShow: "Jeg forstår – vis likevel", bAreas: "Gjelder",
+      bBanner: "Skraverte områder kan ikke sammenlignes direkte med prøven.",
+      bTimeOus: "Prøvetidspunktet passer ikke med OUS-områdene", bTimeOusD: "Prøven er tatt {h} t etter siste dose. OUS-områdene gjelder prøver tatt {w} etter dose.",
+      bTimeAgnp: "Prøvetidspunktet passer ikke med AGNP terapeutisk område", bTimeAgnpD: "Prøven er tatt {h} t etter siste dose. AGNP-området gjelder prøver tatt {w} etter dose.",
+      bTimeDepot: "Prøven er ikke tatt som bunnverdi", bTimeDepotD: "Prøven er tatt {d} døgn etter siste injeksjon. Områdene gjelder prøver tatt rett før neste injeksjon (intervall {i} døgn).",
+      bSsNot: "Steady state er trolig ikke nådd", bSsMaybe: "Steady state er muligens ikke nådd", bSsUnknown: "Det er ukjent om steady state er nådd",
+      bSsDaysD: "Oppstart eller siste doseendring var {d} døgn før prøvetakingen. Forventet tid til steady state er {s} døgn.",
+      bSsExpD: "Forventet tid til steady state er {s} døgn.", bSsNoExpD: "Forventet tid til steady state er ikke kjent for dette legemidlet.",
+      wTime: "prøven er tatt {h} t etter dose (anbefalt {w})", wDepot: "prøven er tatt {d} døgn etter injeksjon og ikke som bunnverdi",
+      wSsNot: "steady state trolig ikke er nådd", wSsMaybe: "steady state muligens ikke er nådd", wSsUnknown: "det er ukjent om steady state er nådd", wAnd: " og ",
+      refLimited: "Kan ikke vurderes direkte mot OUS referanseområde ({r}) fordi {why}.",
+      trrLimited: "Kan ikke vurderes direkte mot AGNP terapeutisk område ({r}) fordi {why}.",
+      doseLimited: "Kan ikke vurderes direkte mot forventet område for dosen (OUS-data, {r}) fordi {why}.",
+      drrLimited: "AGNP forventet område for dosen ({r}) forutsetter steady state og regelmessig inntak, og kan ikke brukes direkte fordi {why}.",
+      mprLimited: "Forhold {m}/{p}: {v}. Tolkes ikke fordi {why}.",
+      cmpPkNa: "Endringen tolkes ikke farmakokinetisk fordi tolkningsgrunnlaget er begrenset. {why}.",
+      toxCaveat: "Grensene alene utelukker ikke toksisitet. Vurder også kliniske tegn.",
+      toxNoHit: "Ingen av grensene er overskredet. Det alene utelukker ikke toksisitet.",
+      rowLimited: "Ikke direkte sammenlignbar", rowLimitedOne: "Ikke direkte sammenlignbar for {s}",
+      ssH: "Steady state", ssQ: "Har pasienten fått samme dosering lenge nok til å nå steady state?",
+      ssExpD: "Forventet tid til steady state for {x}: {s} døgn.", ssExpNone: "Forventet tid til steady state er ikke kjent for dette legemidlet.",
+      ssStableL: "Stabil dosering over tilstrekkelig tid", ssRecentL: "Nylig oppstart eller doseendring", ssUnknownL: "Ukjent",
+      ssStable: "Oppgitt stabil dosering over tilstrekkelig tid (forventet tid til steady state: {s} døgn).", ssStableNoExp: "Oppgitt stabil dosering over tilstrekkelig tid.",
+      ssUnknown: "Det er ukjent om steady state er nådd (forventet tid til steady state: {s} døgn).", ssUnknownNoExp: "Det er ukjent om steady state er nådd.",
+      ssLiveNot: "trolig ikke nådd", ssLiveMaybe: "muligens ikke nådd", ssLiveOk: "trolig nådd",
+      sumLimited: "Begrenset tolkningsgrunnlag",
       rowRef: "OUS referanseområde", rowTrr: "AGNP terapeutisk område", rowDose: "OUS forventet område for dosen", rowDrr: "AGNP forventet område for dosen",
-      rowBad: "Passer ikke med prøvetidspunktet", rowBadOne: "Passer ikke med tidspunktet for {s}", rowNa: "Kan ikke vises for denne prøven",
+      rowNa: "Kan ikke vises for denne prøven",
       chartOf: "{x} alene", notMeasured: "Ikke målt", loqShort: "Under kvantifiseringsgrensen",
       cvRange: "Analytisk variasjon ±{cv} %: {lo}–{hi}", cvNa: "Analytisk variasjon er ikke tilgjengelig",
       viewOpts: "Visningsvalg", vmRanges: "Områder", vmLimits: "Grenser", vmAlways: "vises alltid", vmNone: "finnes ikke for dette legemidlet",
@@ -107,7 +138,6 @@
       drrWhySs: "steady state er trolig ikke nådd, og beregningen forutsetter steady state.",
       drrNote: "Forventet område (AGNP) er middel ± 1 SD hos «normale» pasienter (18–65 år, ikke-røykere, uten interaksjoner) ved steady state og regelmessig inntak etter doseringsplanen ({plan}; døgndose {d}). Bidraget fra hver dose er regnet ut fra tiden fra dosen ble tatt til prøven og lagt sammen; siste dose ble tatt {h} t før prøven.",
       drrDev: "Siste inntak var {m} min fra planlagt tidspunkt; faktisk tidspunkt er brukt.",
-      drrSsUnknown: "Om steady state var nådd er ikke vurdert, fordi dato for oppstart eller siste doseendring mangler.",
       drrExtrap: "Beregnet ved omregning fra AGNPs tabellverdier med halveringstid – tolkes med forsiktighet.",
       timingOk: "Prøvetidspunktet ({h} t etter dose) passer med OUS referanseområde ({w}).",
       timingEarly: "Prøven er tatt {h} t etter siste dose. OUS referanseområde gjelder prøver tatt {w} etter dose (rett før neste dose). Konsentrasjonen er trolig høyere enn bunnverdien, og resultatet kan ikke sammenlignes direkte med referanseområdet.",
@@ -170,7 +200,6 @@
       tipRef: "OUS referanseområde", tipRingeT: "OUS ringegrense", tipToxT: "OUS toksisk område",
       tipRefBody: "Basert på Referanseområdeprosjektet (10.–90. persentil ved vanlige doser).",
       tipLevel: "Anbefalingsnivå for TDM", tipBasis: "Grunnlag",
-      tipTimingBad: "Gjelder ikke for dette prøvetidspunktet.",
       noTrr: "AGNP angir ikke terapeutisk område for dette legemidlet.",
       litDose: "Lithionit 42 mg = 6 mmol Li⁺",
       cvShort: "CV"
@@ -185,7 +214,7 @@
       form: "Formulation type", tablet: "Tablets / capsules", depot: "Depot injection",
       formulation: "Formulation",
       cDur: "Treatment duration", cDosing: "Dosing", cSample: "Sample", cPrev: "Previous sample",
-      startLbl: "Date of start or last dose change", startHint: "Used to assess whether steady state had been reached when the sample was taken.",
+      startLbl: "Date of start or last dose change",
       ssDays: "{d} days before sampling", ssExp: "steady state expected after {s} days",
       planH: "Dosing schedule", doseLbl: "Dose", clockLbl: "Time", addDose: "Add dose", removeDose: "Remove dose", dailyDose: "Daily dose",
       railDose: "Dose", railSample: "Sampling", planFirst: "Enter dose and time in the schedule first.", planEmpty: "No doses entered",
@@ -201,7 +230,7 @@
       show: "Show result", edit: "Edit details", reset: "Reset",
       units: "Unit",
       req: "Please fill in the highlighted fields.",
-      err: { plan: "Enter dose and time.", order: "The sample must be taken after the last dose.", startDate: "The date is after the sampling.", injOrder: "The injection must be given before the sample was taken." },
+      err: { plan: "Enter dose and time.", order: "The sample must be taken after the last dose.", startDate: "The date is after the sampling.", startReq: "Enter the date of start or last dose change.", ssMode: "Choose one of the options.", injOrder: "The injection must be given before the sample was taken." },
       tiles: {
         time: "Sampling time", ref: "Reference range", dose: "Dose", tox: "Toxicity", ss: "Steady state", mpr: "Metabolite/parent", cmp: "Change from previous sample"
       },
@@ -209,10 +238,10 @@
       assessNew: "Assessment", assessPrev: "Assessment – previous sample", tapHint: "Tap a box for details.",
       st: {
         timeOk: "Suitable ({h})", timeAgnp: "Does not match AGNP ({h})", timeBad: "Outside recommended time ({h})",
-        refIn: "Within {r}", refAbove: "Above {r}", refBelow: "Below {r}", refNear: "Close to the limit ({r})", refTiming: "Within, but uncertain timing",
-        toxOk: "Below the alert limit", toxRinge: "Above the alert limit", toxTox: "In the toxic range", toxNone: "No OUS limit given",
-        doseOk: "Typical for the dose", doseAbove: "Higher than typical for the dose", doseBelow: "Lower than typical for the dose", doseNa: "Not available", doseAgnp: "Deviates from AGNP expectation", doseTiming: "Typical for the dose, but uncertain timing",
-        ssOk: "Probably reached", ssMaybe: "Possibly not reached", ssNot: "Probably not reached", ssNa: "Not assessed (date missing)",
+        refIn: "Within {r}", refAbove: "Above {r}", refBelow: "Below {r}", refNear: "Close to the limit ({r})",
+        toxLimit: "Limit exceeded", toxRinge: "Above the alert limit", toxTox: "In the toxic range", toxNone: "No OUS limit given",
+        doseOk: "Typical for the dose", doseAbove: "Higher than typical for the dose", doseBelow: "Lower than typical for the dose", doseNa: "Not available", doseAgnp: "Deviates from AGNP expectation",
+        ssOk: "Probably reached", ssMaybe: "Possibly not reached", ssNot: "Probably not reached", ssNa: "Unknown", limited: "Cannot be assessed directly", trrIn: "AGNP: within {r}", trrAbove: "AGNP: above {r}", trrBelow: "AGNP: below {r}", toxNoHit: "No limit exceeded", mprLimited: "Ratio {v} – cannot be assessed directly",
         mprOk: "Normal ratio ({v})", mprOut: "Outside normal ({v})", mprNa: "Not assessed",
         cmpOk: "{p} · consistent with the dose", cmpWarn: "{p} · should be reviewed", cmpNa: "Cannot be assessed", cmpWithin: "{p} · may be measurement variation", cmpLarger: "{p} · larger than measurement variation"
       },
@@ -232,8 +261,38 @@
       timeline: "Concentration", interpretation: "Assessment", comparison: "Comparison of samples", sources: "Values and sources for",
 
       legNew: "New sample", legPrev: "Previous sample", rowExpected: "expected at {dose}",
+      bTitle: "Limited basis for interpretation",
+      bIntro: "The sample details do not meet all the conditions for comparing the concentration directly with the ranges.",
+      bAdvice: "The result should therefore not be used as a basis for dose adjustment by direct comparison with these ranges. The analytical result itself is not affected.",
+      bAlways: "The measured concentration and any exceeded alert, toxic or laboratory alert limits are always shown.",
+      bBack: "Back to the details", bShow: "I understand – show anyway", bAreas: "Applies to",
+      bBanner: "Hatched ranges cannot be compared directly with the sample.",
+      bTimeOus: "The sampling time does not match the OUS ranges", bTimeOusD: "The sample was taken {h} h after the last dose. The OUS ranges apply to samples taken {w} after the dose.",
+      bTimeAgnp: "The sampling time does not match the AGNP therapeutic range", bTimeAgnpD: "The sample was taken {h} h after the last dose. The AGNP range applies to samples taken {w} after the dose.",
+      bTimeDepot: "The sample is not a trough level", bTimeDepotD: "The sample was taken {d} days after the last injection. The ranges apply to samples taken just before the next injection (interval {i} days).",
+      bSsNot: "Steady state has probably not been reached", bSsMaybe: "Steady state may not have been reached", bSsUnknown: "It is unknown whether steady state has been reached",
+      bSsDaysD: "Treatment start or the last dose change was {d} days before sampling. Expected time to steady state is {s} days.",
+      bSsExpD: "Expected time to steady state is {s} days.", bSsNoExpD: "The expected time to steady state is not known for this drug.",
+      wTime: "the sample was taken {h} h after the dose (recommended {w})", wDepot: "the sample was taken {d} days after the injection and is not a trough level",
+      wSsNot: "steady state has probably not been reached", wSsMaybe: "steady state may not have been reached", wSsUnknown: "it is unknown whether steady state has been reached", wAnd: " and ",
+      refLimited: "Cannot be assessed directly against the OUS reference range ({r}) because {why}.",
+      trrLimited: "Cannot be assessed directly against the AGNP therapeutic range ({r}) because {why}.",
+      doseLimited: "Cannot be assessed directly against the expected range for the dose (OUS data, {r}) because {why}.",
+      drrLimited: "The AGNP expected range for the dose ({r}) assumes steady state and regular intake, and cannot be used directly because {why}.",
+      mprLimited: "Ratio {m}/{p}: {v}. Not interpreted because {why}.",
+      cmpPkNa: "The change is not interpreted pharmacokinetically because the basis for interpretation is limited. {why}.",
+      toxCaveat: "The limits alone do not rule out toxicity. Also consider clinical signs.",
+      toxNoHit: "None of the limits are exceeded. That alone does not rule out toxicity.",
+      rowLimited: "Not directly comparable", rowLimitedOne: "Not directly comparable for the {s}",
+      ssH: "Steady state", ssQ: "Has the patient been on the same dosing long enough to reach steady state?",
+      ssExpD: "Expected time to steady state for {x}: {s} days.", ssExpNone: "The expected time to steady state is not known for this drug.",
+      ssStableL: "Stable dosing for a sufficient time", ssRecentL: "Recent start or dose change", ssUnknownL: "Unknown",
+      ssStable: "Stable dosing for a sufficient time was reported (expected time to steady state: {s} days).", ssStableNoExp: "Stable dosing for a sufficient time was reported.",
+      ssUnknown: "It is unknown whether steady state has been reached (expected time to steady state: {s} days).", ssUnknownNoExp: "It is unknown whether steady state has been reached.",
+      ssLiveNot: "probably not reached", ssLiveMaybe: "possibly not reached", ssLiveOk: "probably reached",
+      sumLimited: "Limited basis for interpretation",
       rowRef: "OUS reference range", rowTrr: "AGNP therapeutic range", rowDose: "OUS expected range for the dose", rowDrr: "AGNP expected range for the dose",
-      rowBad: "Does not match the sampling time", rowBadOne: "Does not match the sampling time of the {s}", rowNa: "Not available for this sample",
+      rowNa: "Not available for this sample",
       chartOf: "{x} alone", notMeasured: "Not measured", loqShort: "Below the limit of quantification",
       cvRange: "Analytical variation ±{cv}%: {lo}–{hi}", cvNa: "Analytical variation is not available",
       viewOpts: "Display options", vmRanges: "Ranges", vmLimits: "Limits", vmAlways: "always shown", vmNone: "not available for this drug",
@@ -267,7 +326,6 @@
       drrWhySs: "steady state has probably not been reached, and the calculation assumes steady state.",
       drrNote: "The expected range (AGNP) is mean ± 1 SD in 'normal' patients (18–65 y, non-smokers, no interactions) at steady state with regular intake according to the dosing schedule ({plan}; daily dose {d}). The contribution of each dose is calculated from the time between that dose and sampling and then added up; the last dose was taken {h} h before sampling.",
       drrDev: "The last intake was {m} min from the scheduled time; the actual time has been used.",
-      drrSsUnknown: "Whether steady state had been reached has not been assessed because the date of start or last dose change is missing.",
       drrExtrap: "Calculated by adjusting AGNP table values with the half-life – interpret with caution.",
       timingOk: "The sampling time ({h} h after dose) matches the OUS reference range ({w}).",
       timingEarly: "The sample was taken {h} h after the last dose. The OUS reference range applies to samples taken {w} after the dose (just before the next dose). The concentration is probably higher than the trough and cannot be compared directly with the reference range.",
@@ -330,7 +388,6 @@
       tipRef: "OUS reference range", tipRingeT: "OUS alert limit", tipToxT: "OUS toxic range",
       tipRefBody: "Based on the Reference Range Project (10th–90th percentile at usual doses).",
       tipLevel: "Level of recommendation for TDM", tipBasis: "Basis",
-      tipTimingBad: "Not valid for this sampling time.",
       noTrr: "AGNP gives no therapeutic range for this drug.",
       litDose: "Lithionit 42 mg = 6 mmol Li⁺",
       cvShort: "CV"
@@ -354,7 +411,7 @@
     var s = { form: "tablet", formulation: null, plan: [newRow()],
       lastId: null, sameDay: false, actualOn: false, actualDate: "", actualTime: "",
       depotId: null, depotDose: null, interval: null, injDate: "",
-      startDate: "", sDate: sDate == null ? PK.isoDate(new Date()) : sDate, sTime: "", values: {}, lt: {}, editPlan: false };
+      ssMode: null, startDate: "", sDate: sDate == null ? PK.isoDate(new Date()) : sDate, sTime: "", values: {}, lt: {}, editPlan: false };
     if (d && d.depot) s.depotId = d.depot[0].id;
     return s;
   }
@@ -370,6 +427,7 @@
     units: prefs.units || "mol",
     show: Object.assign({ dose: true, trr: false, drr: false, alert: false, limits: true }, prefs.show || {}),
     menuOpen: false,
+    ack: {},
     view: "form",
     drugId: null,
     samples: [],
@@ -520,6 +578,58 @@
   function winTxtL(w) { var u = S.lang === "en" ? " h" : " t"; return w[0] === w[1] ? num(w[0]) + u : num(w[0]) + "–" + num(w[1]) + u; }
   function depotOf(d, s) { return (d.depot || []).find(function (x) { return x.id === s.depotId; }) || null; }
 
+  /* ---------- Tolkningsgrunnlag ----------
+     Én felles vurdering av om forutsetningene for hvert område er oppfylt.
+     Brukes av bekreftelsestrinnet, grafen og vurderingsboksene, så de ikke kan
+     gi motstridende budskap. Grenser for toksisitet påvirkes ikke. */
+  var AREAS = ["ref", "trr", "dose", "drr", "mpr"];
+  function ssState(d, s) {
+    if (s.ssMode === "stable") return { cls: "ok" };
+    var ss = ssExpected(d, s), days = s.ssMode === "recent" ? PK.daysBetween(s.startDate, s.sDate) : null;
+    if (days != null && days >= 0 && ss) return { cls: PK.ssStatus(days, ss), days: days };
+    return { cls: "unknown", days: days };
+  }
+  function basisOf(d, s, r) {
+    var iss = [], ss = ssExpected(d, s), h = num(r.hours, 1), r1 = function (x) { return x == null ? "" : Math.round(x * 10) / 10; };
+    function add(k, areas, v, title, detail, short) { iss.push({ k: k, areas: areas, sig: [d.id, k].concat(v).join("|"), title: title, detail: detail, short: short }); }
+    if (s.form === "depot") {
+      if (!r.timingOus) { var o = { d: num(r.tm.days, 1), i: num(s.interval) }; add("timeDepot", ["ref", "trr", "dose", "mpr"], [r1(r.tm.days), s.interval], t("bTimeDepot"), fill(t("bTimeDepotD"), o), fill(t("wDepot"), o)); }
+    } else {
+      var w = winTxtL(d.ous.window || [12, 24]);
+      if (!r.timingOus) add("timeOus", ["ref", "dose", "mpr"], [r1(r.hours)], t("bTimeOus"), fill(t("bTimeOusD"), { h: h, w: w }), fill(t("wTime"), { h: h, w: w }));
+      if (!r.timingAgnp && d.agnp && d.agnp.trr) { var aw = winTxtL(d.agnp.time); add("timeAgnp", ["trr"], [r1(r.hours)], t("bTimeAgnp"), fill(t("bTimeAgnpD"), { h: h, w: aw }), fill(t("wTime"), { h: h, w: aw })); }
+    }
+    if (r.ssCls !== "ok") {
+      var K = r.ssCls === "not" ? "Not" : r.ssCls === "maybe" ? "Maybe" : "Unknown";
+      var det = r.ssDays != null && ss ? fill(t("bSsDaysD"), { d: num(r.ssDays), s: rangeTxt(ss) }) : ss ? fill(t("bSsExpD"), { s: rangeTxt(ss) }) : t("bSsNoExpD");
+      add("ss" + K, AREAS, [s.ssMode, r.ssDays], t("bSs" + K), det, t("wSs" + K));
+    }
+    var lim = {};
+    AREAS.forEach(function (a) { lim[a] = iss.some(function (x) { return x.areas.indexOf(a) >= 0; }); });
+    return { issues: iss, limited: lim, pkOk: !lim.ref };
+  }
+  // Kort begrunnelse til tekster: «fordi prøven er tatt … og steady state …»
+  function whyTxt(B, area) {
+    return B.issues.filter(function (x) { return !area || x.areas.indexOf(area) >= 0; }).map(function (x) { return x.short; }).join(t("wAnd"));
+  }
+  // Områder som faktisk vises for prøven (styrer om bekreftelse trengs)
+  function shownAreas(d, R) {
+    return { ref: true, trr: !!(S.show.trr && d.agnp && d.agnp.trr), dose: !!(S.show.dose && R.dose && R.dose.length), drr: !!(S.show.drr && R.drr && !R.drr.why), mpr: false };
+  }
+  // Forbehold som gjelder viste områder, per prøve; ack = allerede bekreftet
+  function basisIssues(d, Rs) {
+    var out = [];
+    Rs.forEach(function (R, i) {
+      if (!R || !R.basis) return;
+      var sh = shownAreas(d, R);
+      R.basis.issues.forEach(function (x) {
+        var areas = x.areas.filter(function (a) { return sh[a]; });
+        if (areas.length) out.push({ i: i, x: x, areas: areas, key: i + "|" + x.sig, ack: !!S.ack[i + "|" + x.sig] });
+      });
+    });
+    return out;
+  }
+
   // Full vurdering av én prøve
   function evaluate(d, s) {
     var q = d.measure, r = { notes: [], q: q };
@@ -559,12 +669,17 @@
       }
     }
 
-    // Steady state: tid fra oppstart/siste doseendring til prøvetakingen
-    var ssDays = PK.daysBetween(s.startDate, s.sDate), ss = ssExpected(d, s);
-    if (ssDays != null && ssDays >= 0 && ss) {
-      r.ssCls = PK.ssStatus(ssDays, ss);
-      N.push([r.ssCls === "ok" ? "ok" : "warn", fill(t(r.ssCls === "not" ? "ssNot" : r.ssCls === "maybe" ? "ssMaybe" : "ssOk"), { d: num(ssDays) + " " + t("dayUnit"), s: rangeTxt(ss) }), "ss"]);
-    } else if (s.form === "depot") N.push(["info", t("ssDepotGeneric"), "ss"]);
+    // Steady state: brukerens aktive valg (stabil / nylig endring med dato / ukjent)
+    var ss = ssExpected(d, s), sst = ssState(d, s);
+    r.ssCls = sst.cls; r.ssDays = sst.days;
+    var ssO = { d: num(sst.days) + " " + t("dayUnit"), s: ss ? rangeTxt(ss) : "–" };
+    if (s.ssMode === "stable") N.push(["ok", fill(t(ss ? "ssStable" : "ssStableNoExp"), ssO), "ss"]);
+    else if (sst.cls === "unknown") N.push(["warn", fill(t(ss ? "ssUnknown" : "ssUnknownNoExp"), ssO), "ss"]);
+    else N.push([sst.cls === "ok" ? "ok" : "warn", fill(t(sst.cls === "not" ? "ssNot" : sst.cls === "maybe" ? "ssMaybe" : "ssOk"), ssO), "ss"]);
+    if (s.form === "depot" && !ss) N.push(["info", t("ssDepotGeneric"), "ss"]);
+
+    // Tolkningsgrunnlaget vurderes før selve tolkningen (se basisOf)
+    var B = r.basis = basisOf(d, s, r), L = B.limited;
 
     if (r.value == null) return r;
     var v = r.value, cvF = r.cv != null ? r.cv / 100 : 0;
@@ -575,8 +690,9 @@
     var rt = rfmt(d, q, ref[0], ref[1]);
     var cls = v < ref[0] ? "below" : v > ref[1] ? "above" : "in";
     r.refCls = cls; r.refTxt = rt;
-    N.push([cls === "in" ? (r.timingOus ? "ok" : "warn") : "warn", fill(t(cls === "in" ? "inRef" : cls === "below" ? "belowRef" : "aboveRef"), { r: rt }), "ref"]);
-    if (cvF && ((r.lo < ref[0] && r.hi > ref[0]) || (r.lo < ref[1] && r.hi > ref[1])))
+    if (L.ref) N.push(["info", fill(t("refLimited"), { r: rt, why: whyTxt(B, "ref") }), "ref"]);
+    else N.push([cls === "in" ? "ok" : "warn", fill(t(cls === "in" ? "inRef" : cls === "below" ? "belowRef" : "aboveRef"), { r: rt }), "ref"]);
+    if (!L.ref && cvF && ((r.lo < ref[0] && r.hi > ref[0]) || (r.lo < ref[1] && r.hi > ref[1])))
       N.push(["warn", fill(t("nearEdge"), { lo: num(toDisp(d, q, r.lo)), hi: cfmt(d, q, r.hi) }), "ref"]);
     var ringe = ousToN(d, d.ous.ringe), tox = ousToN(d, d.ous.tox), fatal = ousToN(d, d.ous.fatal);
     r.toxCls = tox != null && v >= tox ? "tox" : ringe != null && v >= ringe ? "ringe" : (ringe != null || tox != null) ? "ok" : "none";
@@ -600,7 +716,8 @@
       if (av != null) {
         var tt = rfmt(d, aq, tr[0], tr[1]);
         var c2 = av < tr[0] ? "belowTrr" : av > tr[1] ? "aboveTrr" : "inTrr";
-        N.push([!r.timingAgnp ? "info" : c2 === "inTrr" ? "ok" : "warn", fill(t(c2), { r: tt }) + (r.timingAgnp ? "" : " (" + t("tipTimingBad").toLowerCase().replace(/\.$/, "") + ")"), "ref"]);
+        if (L.trr) N.push(["info", fill(t("trrLimited"), { r: tt, why: whyTxt(B, "trr") }), "ref"]);
+        else { r.trrCls = c2; r.trrTxt = tt; N.push([c2 === "inTrr" ? "ok" : "warn", fill(t(c2), { r: tt }), "ref"]); }
         if (aq !== q) N.push(["info", fill(t("trrOf"), { x: qtyLabel(d, aq), v: cfmt(d, aq, av) }), "ref"]);
       }
     }
@@ -622,10 +739,11 @@
           r.dose = iv2;
           iv2.forEach(function (x) {
             var xv = qtyValue(d, s, x.of); if (xv == null) return;
+            if (L.dose) { N.push(["info", fill(t("doseLimited"), { r: rfmt(d, x.of, x.lo, x.hi), why: whyTxt(B, "dose") }) + (x.of !== q ? " " + fill(t("doseOf"), { x: qtyLabel(d, x.of) }) : ""), "dose"]); return; }
             var o = { dose: x.interp ? dfmt(d, r.daily) + " (" + x.interp + ")" : dfmt(d, r.daily), r: rfmt(d, x.of, x.lo, x.hi), m: cfmt(d, x.of, x.med), n: x.n ? fill(t("doseN"), { n: x.n }) : "" };
             var c4 = xv < x.lo ? "belowDose" : xv > x.hi ? "aboveDose" : "inDose";
             if (!r.doseCls || c4 !== "inDose") r.doseCls = c4;
-            N.push([c4 === "inDose" ? (r.timingOus ? "ok" : "warn") : "warn", fill(t(c4), o) + (x.of !== q ? " " + fill(t("doseOf"), { x: qtyLabel(d, x.of) }) : ""), "dose"]);
+            N.push([c4 === "inDose" ? "ok" : "warn", fill(t(c4), o) + (x.of !== q ? " " + fill(t("doseOf"), { x: qtyLabel(d, x.of) }) : ""), "dose"]);
           });
         }
       }
@@ -635,13 +753,14 @@
       var drr = calcDrr(d, s, r);
       r.drr = drr;
       if (drr.why) N.push(["info", fill(t("drrNa"), { why: drr.why }), "dose"]);
+      else if (L.drr) N.push(["info", fill(t("drrLimited"), { r: rfmt(d, drr.of, drr.lo, drr.hi), why: whyTxt(B, "drr") }), "dose"]);
       else {
         var dv = qtyValue(d, s, drr.of), dtt = rfmt(d, drr.of, drr.lo, drr.hi);
         if (dv != null) {
           var c3 = r.drrCls = dv < drr.lo ? "belowDrr" : dv > drr.hi ? "aboveDrr" : "inDrr";
           N.push([c3 === "inDrr" ? "ok" : "warn", fill(t(c3), { r: dtt }), "dose"]);
         }
-        N.push(["info", fill(t("drrNote"), { plan: planText(d, s), d: dfmt(d, r.daily), h: num(r.hours, 1) }) + (drr.devMin > 0 ? " " + fill(t("drrDev"), { m: num(drr.devMin, 0) }) : "") + (r.ssCls == null ? " " + t("drrSsUnknown") : "") + (drr.extrap ? " " + t("drrExtrap") : ""), "dose"]);
+        N.push(["info", fill(t("drrNote"), { plan: planText(d, s), d: dfmt(d, r.daily), h: num(r.hours, 1) }) + (drr.devMin > 0 ? " " + fill(t("drrDev"), { m: num(drr.devMin, 0) }) : "") + (drr.extrap ? " " + t("drrExtrap") : ""), "dose"]);
       }
     }
     // Metabolitt/morstoff
@@ -652,7 +771,8 @@
         var ma = d.analytes.find(function (a) { return a.key === d.mpr.pair[0]; }), pa = d.analytes.find(function (a) { return a.key === d.mpr.pair[1]; });
         var o = { m: aname(ma), p: aname(pa), v: num(ratio, 2), r: num(rr[0], 2) + "–" + num(rr[1], 2) };
         r.mpr = ratio;
-        N.push([ratio < rr[0] || ratio > rr[1] ? "warn" : "ok", fill(t(ratio < rr[0] || ratio > rr[1] ? "mprOut" : "mpr"), o), "mpr"]);
+        if (L.mpr) N.push(["info", fill(t("mprLimited"), Object.assign({ why: whyTxt(B, "mpr") }, o)), "mpr"]);
+        else N.push([ratio < rr[0] || ratio > rr[1] ? "warn" : "ok", fill(t(ratio < rr[0] || ratio > rr[1] ? "mprOut" : "mpr"), o), "mpr"]);
       }
     }
     if (r.cv == null) N.push(["info", t("noCv"), "ref"]);
@@ -680,6 +800,9 @@
     plus: '<path d="M12 6v12M6 12h12"/>',
     x: '<path d="M7 7l10 10M17 7L7 17"/>',
     gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
+    info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".7" fill="currentColor"/>',
+    hourglass: '<path d="M7 3.5h10M7 20.5h10M8 3.5c0 4.5 8 4.5 8 8.5s-8 4-8 8.5M16 3.5c0 4.5-8 4.5-8 8.5s8 4 8 8.5"/>',
+    question: '<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.1-2.4 3.7"/><circle cx="12" cy="16.9" r=".7" fill="currentColor"/>',
     sugg: '<path d="M9.5 18h5M10.5 21h3"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.1v.1h5v-.1c0-.8.4-1.5 1.1-2.1A6 6 0 0 0 12 3z"/>'
   };
   function pad2(n) { return (n < 10 ? "0" : "") + n; }
@@ -833,17 +956,26 @@
     return d.t12 ? [4 * d.t12 / 24, 5 * d.t12 / 24] : null;
   }
   function rangeTxt(r) { return r[0] === r[1] ? num(r[0]) : num(r[0]) + "–" + num(r[1]); }
+  // Direktevisning ved nylig oppstart/doseendring: antall døgn og trolig status
   function ssLive(d, s) {
+    if (s.ssMode !== "recent") return "";
     var ss = ssExpected(d, s), days = PK.daysBetween(s.startDate, s.sDate);
     if (days != null && days < 0) return '<span class="live bad">' + t("err").startDate + "</span>";
-    var exp = ss ? fill(t("ssExp"), { s: rangeTxt(ss) }) : "";
-    if (days == null) return exp ? '<span class="live">' + exp + "</span>" : "";
-    var st = PK.ssStatus(days, ss);
-    return '<span class="live ' + (st === "ok" ? "ok" : st ? "warn" : "") + '">' + fill(t("ssDays"), { d: num(days) }) + (exp ? " · " + exp : "") + "</span>";
+    if (days == null) return "";
+    var st = ss ? PK.ssStatus(days, ss) : null;
+    return '<span class="live ' + (st === "ok" ? "ok" : st ? "warn" : "") + '">' + fill(t("ssDays"), { d: num(days) }) + (st ? " · " + t(st === "ok" ? "ssLiveOk" : st === "maybe" ? "ssLiveMaybe" : "ssLiveNot") : "") + "</span>";
   }
+  // Steady state: brukeren tar aktivt stilling (ingen forhåndsvalg)
   function durationFields(i) {
-    var d = drug(), s = S.samples[i];
-    return dateInput(i, "startDate", t("startLbl"), true) + '<p class="hint">' + t("startHint") + '</p><div class="live-row" id="ss' + i + '">' + ssLive(d, s) + "</div>";
+    var d = drug(), s = S.samples[i], ss = ssExpected(d, s);
+    var h = '<p class="ss-q">' + t("ssQ") + "</p>" +
+      '<p class="hint ss-exp">' + (ss ? fill(t("ssExpD"), { x: dname(d).toLowerCase(), s: rangeTxt(ss) }) : t("ssExpNone")) + "</p>" +
+      '<div class="field">' + seg("opts stack" + (errs(i).ssMode ? " invalid" : ""), t("ssH"), ["stable", "recent", "unknown"].map(function (k) {
+        return { act: "ssMode", v: k, on: s.ssMode === k, html: t("ss" + k.charAt(0).toUpperCase() + k.slice(1) + "L") };
+      })) + errLine(i, "ssMode") + "</div>";
+    if (s.ssMode === "recent") h += dateInput(i, "startDate", t("startLbl")) + errLine(i, "startReq") + '<div class="live-row" id="ss' + i + '">' + ssLive(d, s) + "</div>";
+    else h += '<div class="live-row" id="ss' + i + '"></div>';
+    return h;
   }
 
   /* ---------- Doseringsplan ---------- */
@@ -1027,7 +1159,7 @@
   function pushRecent(id) { var r = recentList().filter(function (x) { return x !== id; }); r.unshift(id); store("tdmRecent", JSON.stringify(r.slice(0, 5))); }
   function chooseDrug(id) {
     var fresh = S.drugId !== id;
-    if (fresh) { S.drugId = id; S.samples = [newSample(drug())]; S.errors = {}; }
+    if (fresh) { S.drugId = id; S.samples = [newSample(drug())]; S.errors = {}; S.ack = {}; }
     delete S.errors.drug; pushRecent(id); renderForm();
     if (fresh) {
       var rest = app.querySelector(".rest"); if (rest && !reduceMotion) rest.classList.add("reveal");
@@ -1107,7 +1239,7 @@
       if (f === "depotDose" || f === "interval") {
         s[f] = parseNum(el.value);
       } else s[f] = el.value;
-      clearErr(i, f);
+      clearErr(i, f); if (f === "startDate") clearErr(i, "startReq");
     }
     refreshLive();
   });
@@ -1143,6 +1275,10 @@
       return s.actualOn ? function () { var f = document.getElementById("actualTime" + i); if (f) f.focus(); } : null;
     },
     editPlan: function (s) { s.editPlan = !s.editPlan; },
+    ssMode: function (s, b, d, i) {
+      s.ssMode = b.dataset.v; clearErr(i, "ssMode");
+      return s.ssMode === "recent" && !s.startDate ? function () { var f = document.getElementById("startDate" + i); if (f) f.focus(); } : null;
+    },
     prevRemove: function () { S.samples.splice(1); delete S.errors[1]; },
     compareAdd: function () { S.samples.push(copySample(S.samples[0])); return function () { var c = app.querySelector(".card.prev"); if (c) c.scrollIntoView({ block: "start", behavior: reduceMotion ? "auto" : "smooth" }); }; }
   };
@@ -1159,8 +1295,13 @@
     if (act === "recent") chooseDrug(b.dataset.id);
     else if (act === "units") { S.units = b.dataset.v; savePrefs(); S.view === "form" ? rerenderKeep() : renderResults(); }
     else if (act === "vmenu") setMenu(!S.menuOpen);
+    else if (act === "ackBasis") {
+      (S.gateKeys || []).forEach(function (k) { S.ack[k] = true; });
+      renderResults();
+      var c = app.querySelector(".card.conc"); if (c) c.scrollIntoView({ block: "start", behavior: reduceMotion ? "auto" : "smooth" });
+    }
     else if (act === "submit") submit();
-    else if (act === "reset") { S.drugId = null; S.samples = [newSample(null)]; S.errors = {}; renderForm(); }
+    else if (act === "reset") { S.drugId = null; S.samples = [newSample(null)]; S.errors = {}; S.ack = {}; renderForm(); }
     else if (act === "edit") { S.view = "form"; renderForm(); window.scrollTo(0, 0); }
     else if (act === "tile") {
       var grid = b.closest(".tiles"), open = b.getAttribute("aria-expanded") !== "true";
@@ -1211,7 +1352,11 @@
     if (!PK.validDate(s.sDate)) E.sDate = 1;
     if (!PK.parseClock(s.sTime)) E.sTime = 1;
     if (s.form !== "depot" && tm.hours != null && !(tm.hours > 0)) { E.order = 1; E.sTime = 1; if (s.actualOn) E.actualTime = 1; }
-    var sd = PK.daysBetween(s.startDate, s.sDate); if (sd != null && sd < 0) E.startDate = 1;
+    if (!s.ssMode) E.ssMode = 1;
+    else if (s.ssMode === "recent") {
+      if (!PK.validDate(s.startDate)) { E.startDate = 1; E.startReq = 1; }
+      else { var sd = PK.daysBetween(s.startDate, s.sDate); if (sd != null && sd < 0) E.startDate = 1; }
+    }
     d.analytes.forEach(function (a) { var v = s.values[a.key]; if (a.optional) { if (v != null && (isNaN(v) || v < 0)) E["v" + a.key] = 1; } else if (v == null || isNaN(v) || v < 0) E["v" + a.key] = 1; });
     return E;
   }
@@ -1240,15 +1385,21 @@
     var sub = qtyLabel(d, q) + " · " + (S.samples[0].form === "depot" ? num(R0.hours / 24, 1) + " " + t("daysAfterInj") : num(R0.hours, 1) + " " + t("hoursAfter"));
     var h = '<div class="res-title"><div><h1>' + esc(dname(d)) + reviewBadge(d) + '</h1><div class="sub">' + esc(sub) + '</div></div><button type="button" class="btn btn-ghost" data-act="edit">← ' + t("edit") + "</button></div>";
 
-    // Konsentrasjonsgraf
-    h += concCard(d, R0, R1);
+    // Tolkningsgrunnlaget vurderes først. Ubekreftede forbehold for viste områder
+    // gir bekreftelsestrinnet i stedet for graf og vurdering.
+    var iss = basisIssues(d, [R0, R1]), open = iss.filter(function (x) { return !x.ack; });
+    S.gateKeys = open.map(function (x) { return x.key; });
+    h += concCard(d, R0, R1, open.length > 0, iss);
+    if (open.length) h += basisCard(d, open);
 
     // Under gjennomgang
     if (d.review && d.review.length) h += '<div class="review-banner"><span class="rv">!</span><div>' + d.review.map(function (x) { return "<p><b>" + t("reviewTitle") + ":</b> " + esc(nm(x)) + "</p>"; }).join("") + "</div></div>";
 
     // Vurdering (bokser) – ny prøve, med sammenlikning som egen boks
-    h += tilesSection(d, R0, 0, R1 ? compareDetails(d, R0, R1) : null);
-    if (R1) h += tilesSection(d, R1, 1, null);
+    if (!open.length) {
+      h += tilesSection(d, R0, 0, R1 ? compareDetails(d, R0, R1) : null);
+      if (R1) h += tilesSection(d, R1, 1, null);
+    }
 
     h += sourcesCard(d);
     app.innerHTML = h;
@@ -1281,9 +1432,15 @@
       var cls = diff > 0 ? "up" : diff < 0 ? "down" : "";
       h += '<div class="item"><div class="k">' + t("cmpAbs") + '</div><div class="v ' + cls + '">' + (diff > 0 ? "+" : "") + num(toDisp(d, q, diff)) + " <small>" + unitLabel(d) + "</small></div></div>";
       if (pct != null) h += '<div class="item"><div class="k">' + t("cmpPct") + '</div><div class="v ' + cls + '">' + (pct > 0 ? "+" : "") + num(pct, 0) + " %</div></div>";
+      // Farmakokinetisk tolkning (konsentrasjon/dose) bare når begge prøvene har fullt tolkningsgrunnlag;
+      // den rent analytiske vurderingen (målevariasjon) vises uansett.
+      var pk = R0.basis.pkOk && R1.basis.pkOk;
       if (R0.daily > 0 && R1.daily > 0 && s0.form === s1.form) {
         var cd0 = R0.value / R0.daily, cd1 = R1.value / R1.daily, cdp = (cd0 - cd1) / cd1 * 100;
-        h += '<div class="item"><div class="k">' + t("cmpCd") + '</div><div class="v ' + (cdp > 0 ? "up" : cdp < 0 ? "down" : "") + '">' + (cdp > 0 ? "+" : "") + num(cdp, 0) + " %</div></div>";
+        h += '<div class="item"><div class="k">' + t("cmpCd") + '</div><div class="v ' + (!pk ? "" : cdp > 0 ? "up" : cdp < 0 ? "down" : "") + '">' + (cdp > 0 ? "+" : "") + num(cdp, 0) + " %</div></div>";
+      }
+      if (!pk) notes.push(["info", fill(t("cmpPkNa"), { why: [R0, R1].map(function (R, i) { return R.basis.pkOk ? "" : smpTag(i) + ": " + whyTxt(R.basis, "ref"); }).filter(Boolean).join(". ") })]);
+      else if (R0.daily > 0 && R1.daily > 0 && s0.form === s1.form) {
         if (Math.abs(R0.daily - R1.daily) > 1e-9) {
           var exp = R1.value * R0.daily / R1.daily;
           h += '<div class="item"><div class="k">' + t("cmpExpected") + '</div><div class="v">' + num(toDisp(d, q, exp)) + " <small>" + unitLabel(d) + "</small></div></div>";
@@ -1297,12 +1454,12 @@
       else if (jres.status === JONES.WITHIN) { out.level = "ok"; out.summary = fill(ST.cmpWithin, { p: pTxt }); }
       var dd = function (s, R) { return doseTxt(d, s, R); };
       var hasDoseNote = false;
-      if (R0.dose && R1.dose && R0.dose.length && R1.dose.length) { hasDoseNote = true;
+      if (R0.dose && R1.dose && R0.dose.length && R1.dose.length && !R0.basis.limited.dose && !R1.basis.limited.dose) { hasDoseNote = true;
         var dz = function (R) { return R.dose.map(function (x) { return rfmt(d, x.of, x.lo, x.hi) + (x.of !== q ? " (" + qtyLabel(d, x.of) + ")" : ""); }).join(", "); };
         notes.push(["info", fill(t("cmpDoseOus"), { a: dd(s0, R0) + ": " + dz(R0), b: dd(s1, R1) + ": " + dz(R1) })]);
       }
-      if (S.show.drr && R0.drr && R1.drr && !R0.drr.why && !R1.drr.why) { hasDoseNote = true; }
-      if (S.show.drr && R0.drr && R1.drr && !R0.drr.why && !R1.drr.why)
+      var drrOk = function (R) { return R.drr && !R.drr.why && !R.basis.limited.drr; };
+      if (S.show.drr && drrOk(R0) && drrOk(R1))
         notes.push(["info", fill(t("cmpDiffDrr"), { a: dd(s0, R0) + ": " + rfmt(d, R0.drr.of, R0.drr.lo, R0.drr.hi), b: dd(s1, R1) + ": " + rfmt(d, R1.drr.of, R1.drr.lo, R1.drr.hi) })]);
       else if (!hasDoseNote) notes.push(["info", fill(t("cmpDosesOus"), { a: dd(s0, R0), b: dd(s1, R1) })]);
     }
@@ -1336,18 +1493,25 @@
     var tn = by("time"), tl = tileLevel(tn);
     tiles.push({ k: "time", lvl: tl, sum: fill(tl === "red" ? ST.timeBad : tl === "yellow" ? ST.timeAgnp : ST.timeOk, { h: hTxt }), notes: tn });
     // Referanseområde
-    var rn = by("ref"), rl = R.value == null ? "grey" : tileLevel(rn), rs = "–";
-    if (R.value != null) rs = R.refCls === "above" ? fill(ST.refAbove, { r: R.refTxt }) : R.refCls === "below" ? fill(ST.refBelow, { r: R.refTxt }) :
-      (!R.timingOus ? ST.refTiming : rl === "yellow" ? fill(ST.refNear, { r: R.refTxt }) : fill(ST.refIn, { r: R.refTxt }));
-    tiles.push({ k: "ref", lvl: rl, sum: rs, notes: rn, kv: true });
+    // Referanseområde: OUS og AGNP vurderes hver for seg ut fra felles tolkningsgrunnlag
+    var L = R.basis.limited, rn = by("ref"), rl = R.value == null ? "grey" : tileLevel(rn), rs = "–", rLim = false;
+    if (R.value != null) {
+      if (!L.ref) rs = R.refCls === "above" ? fill(ST.refAbove, { r: R.refTxt }) : R.refCls === "below" ? fill(ST.refBelow, { r: R.refTxt }) :
+        rl === "yellow" ? fill(ST.refNear, { r: R.refTxt }) : fill(ST.refIn, { r: R.refTxt });
+      else if (R.trrCls) rs = fill(R.trrCls === "aboveTrr" ? ST.trrAbove : R.trrCls === "belowTrr" ? ST.trrBelow : ST.trrIn, { r: R.trrTxt });
+      else { rs = ST.limited; rLim = true; }
+    }
+    tiles.push({ k: "ref", lvl: rl, sum: rs, notes: rn, kv: true, limited: rLim });
     // Dose
-    var dn = by("dose"), dl = tileLevel(dn);
-    var ds = dl === "grey" ? ST.doseNa : R.doseCls === "aboveDose" ? ST.doseAbove : R.doseCls === "belowDose" ? ST.doseBelow : dl === "yellow" ? (R.drrCls && R.drrCls !== "inDrr" ? ST.doseAgnp : !R.timingOus ? ST.doseTiming : ST.doseAgnp) : ST.doseOk;
-    tiles.push({ k: "dose", lvl: dl, sum: ds, notes: dn });
+    var dn = by("dose"), dl = tileLevel(dn), sh = shownAreas(d, R), dLim = dl === "grey" && ((sh.dose && L.dose) || (sh.drr && L.drr) || (S.show.drr && R.drr && !R.drr.why && L.drr));
+    var ds = dl === "grey" ? (dLim ? ST.limited : ST.doseNa) : R.doseCls === "aboveDose" ? ST.doseAbove : R.doseCls === "belowDose" ? ST.doseBelow : dl === "yellow" ? ST.doseAgnp : ST.doseOk;
+    tiles.push({ k: "dose", lvl: dl, sum: ds, notes: dn, limited: dLim });
     // Toksisitet
-    var xn = by("tox"), xl = R.toxCls === "tox" ? "red" : R.toxCls === "ringe" ? "yellow" : R.toxCls === "none" ? (tileLevel(xn) === "grey" ? "grey" : tileLevel(xn)) : (tileLevel(xn) === "grey" ? "green" : tileLevel(xn));
-    if (R.value == null) xl = "grey";
-    tiles.push({ k: "tox", lvl: xl, sum: R.toxCls === "tox" ? ST.toxTox : R.toxCls === "ringe" ? ST.toxRinge : R.toxCls === "none" ? ST.toxNone : ST.toxOk, notes: xn, toxInfo: true });
+    // Toksisitet: uavhengig av tolkningsgrunnlaget. Ingen overskridelse vises nøytralt (utelukker ikke toksisitet).
+    var xn = by("tox").concat([["info", t("toxCaveat"), "tox"]]), xt = tileLevel(xn);
+    var xl = R.value == null ? "grey" : R.toxCls === "tox" ? "red" : R.toxCls === "ringe" ? "yellow" : xt === "red" || xt === "yellow" ? xt : "grey";
+    var xs = R.toxCls === "tox" ? ST.toxTox : R.toxCls === "ringe" ? ST.toxRinge : xl === "red" || xl === "yellow" ? ST.toxLimit : R.toxCls === "none" && !(d.agnp && d.agnp.alert != null) ? ST.toxNone : ST.toxNoHit;
+    tiles.push({ k: "tox", lvl: xl, sum: xs, notes: xn, toxInfo: true });
     // Steady state
     var sn = by("ss"), sl = tileLevel(sn);
     var ssSum = R.ssCls === "ok" ? ST.ssOk : R.ssCls === "maybe" ? ST.ssMaybe : R.ssCls === "not" ? ST.ssNot : ST.ssNa;
@@ -1355,7 +1519,8 @@
     // Metabolitt/morstoff
     if (d.mpr) {
       var mn = by("mpr"), ml = tileLevel(mn);
-      tiles.push({ k: "mpr", lvl: ml, sum: R.mpr != null ? fill(ml === "yellow" ? ST.mprOut : ST.mprOk, { v: num(R.mpr, 2) }) : ST.mprNa, notes: mn });
+      var mLim = R.mpr != null && L.mpr;
+      tiles.push({ k: "mpr", lvl: ml, sum: R.mpr != null ? fill(mLim ? ST.mprLimited : ml === "yellow" ? ST.mprOut : ST.mprOk, { v: num(R.mpr, 2) }) : ST.mprNa, notes: mn, limited: mLim });
     }
     // Endring fra forrige prøve
     if (cmp) tiles.push({ k: "cmp", lvl: cmp.level === "warn" ? "yellow" : cmp.level === "ok" ? "green" : "grey", sum: cmp.summary, html: cmp.html });
@@ -1367,8 +1532,9 @@
     var bad = tiles.filter(function (x) { return x.lvl === "red" || x.lvl === "yellow"; });
     var toxRed = tiles.some(function (x) { return x.k === "tox" && x.lvl === "red"; });
     var anyRed = tiles.some(function (x) { return x.lvl === "red"; });
-    var sumCls = toxRed || anyRed ? "red" : bad.length ? "yellow" : "green";
-    var sumTxt = toxRed ? t("sumTox") : bad.length ? fill(bad.length === 1 ? t("sumSome") : t("sumSomeP"), { n: bad.length }) : t("sumAll");
+    var lim = tiles.some(function (x) { return x.limited; });
+    var sumCls = toxRed ? "red" : lim ? "grey" : anyRed ? "red" : bad.length ? "yellow" : "green";
+    var sumTxt = toxRed ? t("sumTox") : lim ? t("sumLimited") : bad.length ? fill(bad.length === 1 ? t("sumSome") : t("sumSomeP"), { n: bad.length }) : t("sumAll");
     var h = '<section class="card assess"><div class="card-head"><h2>' + (i === 0 ? t("assessNew") + (S.samples.length > 1 ? ' <span class="tag">' + t("legNew") + "</span>" : "") : t("assessPrev")) + "</h2></div>";
     h += '<div class="sumline ' + sumCls + '"><span class="dot"></span><b>' + esc(sumTxt) + "</b>" + (R.value != null ? '<span class="sumval">' + (R.belowLoq ? "&lt;" : "") + esc(cfmt(d, R.q, R.value)) + "</span>" : "") + "</div>";
     h += '<div class="tiles" data-tiles="' + i + '">';
@@ -1486,14 +1652,15 @@
       if (!by[of]) { by[of] = { q: of, top: [], blocks: Rs.map(function () { return []; }), caps: caps, limits: [], marks: sampleMarks(d, of) }; list.push(by[of]); }
       return by[of];
     }
-    function badList(key) { var b = []; Rs.forEach(function (R, i) { if (!R[key]) b.push(i); }); return b; }
+    // Prøver der området ikke er direkte anvendelig (felles tolkningsgrunnlag)
+    function badList(area) { var b = []; Rs.forEach(function (R, i) { if (R.basis.limited[area]) b.push(i); }); return b; }
     G(q);
     var ref = [ousToN(d, O.ref[0]), ousToN(d, O.ref[1])];
-    G(q).top.push({ kind: "ref", src: "ous", tone: "teal", name: t("rowRef"), lo: ref[0], hi: ref[1], bad: badList("timingOus"),
+    G(q).top.push({ kind: "ref", src: "ous", tone: "teal", name: t("rowRef"), lo: ref[0], hi: ref[1], bad: badList("ref"), area: "ref",
       tip: "<b>" + t("tipRef") + "</b>" + esc(rfmt(d, q, ref[0], ref[1])) + '<br><span class="muted">' + t("tipRefBody") + " " + t("sWin") + ": " + esc(winTxtL(O.window || [12, 24])) + (O.dose ? ". " + t("sDose") + ": " + O.dose[0] + "–" + O.dose[1] + " " + doseUnit(d) : "") + "</span>" });
     if (S.show.trr && A && A.trr) {
       var tl = agnpToN(d, A.of, A.trr[0]), th = agnpToN(d, A.of, A.trr[1]);
-      G(A.of).top.push({ kind: "trr", src: "agnp", tone: "teal", name: t("rowTrr"), lo: tl, hi: th, bad: badList("timingAgnp"),
+      G(A.of).top.push({ kind: "trr", src: "agnp", tone: "teal", name: t("rowTrr"), lo: tl, hi: th, bad: badList("trr"), area: "trr",
         tip: "<b>" + t("agnpTrrShort") + (A.of !== q ? " (" + esc(qtyLabel(d, A.of)) + ")" : "") + "</b>" + esc(rfmt(d, A.of, tl, th)) +
           "<br>" + t("tipLevel") + ": " + t("levels")[A.level] + "<br>" + t("tipBasis") + ": " + esc(A.basis.map(function (b) { return t("basis")[b]; }).join(", ")) +
           '<br><span class="muted">' + esc(nm(A.note)) + "</span>" + (A.time ? "<br>" + t("sTime") + ": " + esc(winTxtL(A.time)) : "") });
@@ -1502,7 +1669,7 @@
       var sm = S.samples[i], dtxt = caps[i];
       if (S.show.dose && d.doseTab) {
         if (R.dose && R.dose.length) R.dose.forEach(function (x) {
-          G(x.of).blocks[i].push({ kind: "dose", src: "ous", tone: "slate", name: t("rowDose"), lo: x.lo, hi: x.hi, med: x.med, bad: R.timingOus ? [] : [i],
+          G(x.of).blocks[i].push({ kind: "dose", src: "ous", tone: "slate", name: t("rowDose"), lo: x.lo, hi: x.hi, med: x.med, bad: R.basis.limited.dose ? [i] : [], area: "dose",
             tip: "<b>" + t("doseShort") + "</b>" + esc(dtxt) + (x.interp ? " (" + esc(x.interp) + ")" : "") + (x.of !== q ? " – " + esc(qtyLabel(d, x.of)) : "") +
               "<br>" + esc(rfmt(d, x.of, x.lo, x.hi)) + ", median " + esc(cfmt(d, x.of, x.med)) + (x.n ? " (n = " + x.n + ")" : "") +
               '<br><span class="muted">' + esc(fill(t("doseTipBody"), { src: d.doseTab.src === "Reis2009" ? "Reis et al. 2009" : "Jönsson et al. 2019" })) + "</span>" });
@@ -1510,7 +1677,7 @@
         else G(doseTabOf(d)).blocks[i].push({ kind: "dose", src: "ous", tone: "slate", name: t("rowDose"), na: R.doseWhy || "" });
       }
       if (S.show.drr && d.drc) {
-        if (R.drr && !R.drr.why) G(R.drr.of).blocks[i].push({ kind: "drr", src: "agnp", tone: "slate", name: t("rowDrr"), lo: R.drr.lo, hi: R.drr.hi, bad: [],
+        if (R.drr && !R.drr.why) G(R.drr.of).blocks[i].push({ kind: "drr", src: "agnp", tone: "slate", name: t("rowDrr"), lo: R.drr.lo, hi: R.drr.hi, bad: R.basis.limited.drr ? [i] : [], area: "drr",
           tip: "<b>" + t("agnpDrrShort") + "</b>" + esc(rfmt(d, R.drr.of, R.drr.lo, R.drr.hi)) + "<br>" + esc(planText(d, sm)) + (R.drr.extrap ? '<br><span class="muted">' + esc(t("drrExtrap")) + "</span>" : "") });
         else G((drcSet(d, sm) || {}).of || q).blocks[i].push({ kind: "drr", src: "agnp", tone: "slate", name: t("rowDrr"), na: R.drr ? R.drr.why : "" });
       }
@@ -1590,18 +1757,46 @@
       '<p class="vm-note">' + t("vmHitNote") + "</p></div></div>";
   }
 
-  function concCard(d, R0, R1) {
+  // Konsentrasjonskortet. Målt verdi og overskredne grenser vises alltid;
+  // grafen vises først når tolkningsgrunnlaget er vurdert (gated = venter på bekreftelse).
+  function concCard(d, R0, R1, gated, iss) {
     var Rs = [R0, R1].filter(Boolean), groups = chartModel(d, Rs), multi = groups.length > 1;
-    chartState = { d: d, groups: groups };
-    var h = '<section class="card conc">' + cardHead("conc", t("timeline"), '<div class="head-tools">' + unitSeg() + viewMenu(d) + "</div>");
+    chartState = { d: d, groups: groups, Rs: Rs };
+    var h = '<section class="card conc' + (gated ? " gated" : "") + '">' + cardHead("conc", t("timeline"), '<div class="head-tools">' + unitSeg() + viewMenu(d) + "</div>");
     groups.forEach(function (g, k) {
       h += '<figure class="chart' + (k ? " sub" : "") + '">';
       if (multi) h += '<figcaption class="chart-h">' + esc(k === 0 ? qtyLabel(d, g.q) : fill(t("chartOf"), { x: qtyLabel(d, g.q) })) + "</figcaption>";
       h += valueBlock(d, g, k === 0);
-      if (k === 0) h += exceedPills(d, groups);
-      h += '<div class="timeline-wrap" data-g="' + k + '"></div><p class="offscale" data-g="' + k + '" hidden></p></figure>';
+      if (k === 0) {
+        var px = exceedPills(d, groups);
+        h += px || (gated && groups.some(function (gg) { return gg.limits.length; }) ? '<p class="tox-line">' + t("toxNoHit") + "</p>" : "");
+        if (!gated && iss && iss.length) h += basisBanner(iss);
+      }
+      if (!gated) h += '<div class="timeline-wrap" data-g="' + k + '"></div><p class="offscale" data-g="' + k + '" hidden></p>';
+      h += "</figure>";
     });
     return h + "</section>";
+  }
+  var ISS_IC = { timeOus: "clock", timeAgnp: "clock", timeDepot: "clock", ssNot: "hourglass", ssMaybe: "hourglass", ssUnknown: "question" };
+  function areaName(a) { return t({ ref: "rowRef", trr: "rowTrr", dose: "rowDose", drr: "rowDrr" }[a]); }
+  function smpBadge(i) { return S.samples.length > 1 ? '<span class="b-smp">' + glyph(i) + esc(smpTag(i)) + "</span>" : ""; }
+  // Bekreftelsestrinn: hva som ikke er oppfylt, for hvilken prøve og hvilke områder
+  function basisCard(d, open) {
+    var h = '<section class="card basis-card" aria-labelledby="bTitle"><div class="card-head"><h2 id="bTitle">' + ic("info") + "<span>" + t("bTitle") + "</span></h2></div>";
+    h += '<p class="b-intro">' + t("bIntro") + '</p><ul class="b-list">';
+    open.forEach(function (o) {
+      h += '<li class="b-item"><span class="b-ic">' + ic(ISS_IC[o.x.k], "ic") + "</span><div>" + smpBadge(o.i) + '<p class="b-t">' + esc(o.x.title) + '</p><p class="b-d">' + esc(o.x.detail) + "</p>" +
+        '<p class="b-areas"><span class="b-areas-k">' + t("bAreas") + ":</span>" + o.areas.map(function (a) { return '<span class="b-area">' + esc(areaName(a)) + "</span>"; }).join("") + "</p></div></li>";
+    });
+    h += '</ul><p class="b-advice">' + t("bAdvice") + '</p><p class="b-always">' + t("bAlways") + "</p>";
+    h += '<div class="actions"><button type="button" class="btn btn-ghost" data-act="edit">' + t("bBack") + '</button><button type="button" class="btn btn-primary" data-act="ackBasis">' + t("bShow") + "</button></div></section>";
+    return h;
+  }
+  // Varsel over grafen etter bekreftelse (endrer ikke den faglige vurderingen)
+  function basisBanner(iss) {
+    return '<div class="b-banner" role="note">' + ic("info", "ic sm") + "<div><b>" + t("bTitle") + "</b><ul>" +
+      iss.map(function (o) { return "<li>" + (S.samples.length > 1 ? esc(smpTag(o.i)) + ": " : "") + esc(o.x.title) + "</li>"; }).join("") +
+      "</ul><p>" + t("bBanner") + "</p></div></div>";
   }
   function drawCharts() {
     if (!chartState) return;
@@ -1653,7 +1848,7 @@
     var XN = function (n) { return X(Dp(n)); };
     function badTxt(r) {
       if (!r.bad || !r.bad.length) return "";
-      return cmp && r.bad.length < S.samples.length && r.kind !== "dose" && r.kind !== "drr" ? fill(t("rowBadOne"), { s: smpTag(r.bad[0]).toLowerCase() }) : t("rowBad");
+      return cmp && r.bad.length < S.samples.length && r.kind !== "dose" && r.kind !== "drr" ? fill(t("rowLimitedOne"), { s: smpTag(r.bad[0]).toLowerCase() }) : t("rowLimited");
     }
 
     // Loddrett oppsett
@@ -1724,12 +1919,13 @@
         return o;
       }
       var a = XN(r.lo), b = Math.max(a + 3, XN(r.hi)), by = r.cy - CH.bar / 2;
-      var bad = r.bad && r.bad.length;
-      o += '<rect class="bar ' + r.tone + " " + r.src + (bad ? " bad" : "") + '" x="' + a + '" y="' + by + '" width="' + (b - a) + '" height="' + CH.bar + '" rx="3"/>';
-      if (bad) o += '<rect class="hatch" x="' + a + '" y="' + by + '" width="' + (b - a) + '" height="' + CH.bar + '" rx="3" fill="url(#h' + uid + ')"/>';
+      // Felles rader skraveres bare når området ikke gjelder for noen av prøvene
+      var bad = r.bad && r.bad.length, hatch = bad && (r.kind === "dose" || r.kind === "drr" || r.bad.length >= S.samples.length);
+      o += '<rect class="bar ' + r.tone + " " + r.src + (hatch ? " bad" : "") + '" x="' + a + '" y="' + by + '" width="' + (b - a) + '" height="' + CH.bar + '" rx="3"/>';
+      if (hatch) o += '<rect class="hatch" x="' + a + '" y="' + by + '" width="' + (b - a) + '" height="' + CH.bar + '" rx="3" fill="url(#h' + uid + ')"/>';
       rangePills(a, b, r);
       if (r.med != null) { var mx = XN(r.med); o += '<line class="med" x1="' + mx + '" x2="' + mx + '" y1="' + (by - 2) + '" y2="' + (by + CH.bar + 2) + '"/>'; }
-      o += '<rect x="0" y="' + r.y + '" width="' + W + '" height="' + r.h + '" fill="transparent"' + tip(r.tip + (bad ? "<br><b>" + esc(badTxt(r)) + "</b>" : "")) + "/>";
+      o += '<rect x="0" y="' + r.y + '" width="' + W + '" height="' + r.h + '" fill="transparent"' + tip(r.tip + (bad ? "<br><b>" + esc(badTxt(r)) + "</b>" + r.bad.map(function (i) { return '<br><span class="muted">' + (cmp ? esc(smpTag(i)) + ": " : "") + esc(cap1(whyTxt(chartState.Rs[i].basis, r.area))) + ".</span>"; }).join("") : "")) + "/>";
       return o;
     }
     // Nedre grense til venstre og øvre til høyre for stolpen; samlet når det ikke er plass
