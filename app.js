@@ -28,7 +28,7 @@
       cDur: "Behandlingsvarighet", cDosing: "Dosering", cSample: "Prøve", cPrev: "Tidligere prøve",
       startLbl: "Dato for oppstart eller siste doseendring", startHint: "Brukes til å vurdere om steady state var nådd da prøven ble tatt.",
       ssDays: "{d} døgn før prøvetaking", ssExp: "steady state ventes etter {s} døgn",
-      planH: "Doseringsplan", doseLbl: "Dose", clockLbl: "Klokkeslett", clockPh: "f.eks. 830", addDose: "Legg til dose", removeDose: "Fjern dose", dailyDose: "Døgndose",
+      planH: "Doseringsplan", doseLbl: "Dose", clockLbl: "Klokkeslett", addDose: "Legg til dose", removeDose: "Fjern dose", dailyDose: "Døgndose",
       railDose: "Dose", railSample: "Prøvetaking", planFirst: "Fyll inn dose og klokkeslett i planen først.", planEmpty: "Ingen doser fylt inn",
       lastH: "Siste dose tatt", lastDayLbl: "Dag for siste dose", dayBefore: "Dagen før", sameDayL: "Samme dag", dayHint: "Regnet fra prøvetakingsdatoen.",
       otherTime: "Tatt på et annet tidspunkt?", usePlan: "Bruk planlagt tidspunkt", actualLbl: "Faktisk siste inntak", actualHint: "Endrer ikke doseringsplanen.",
@@ -178,7 +178,7 @@
       cDur: "Treatment duration", cDosing: "Dosing", cSample: "Sample", cPrev: "Previous sample",
       startLbl: "Date of start or last dose change", startHint: "Used to assess whether steady state had been reached when the sample was taken.",
       ssDays: "{d} days before sampling", ssExp: "steady state expected after {s} days",
-      planH: "Dosing schedule", doseLbl: "Dose", clockLbl: "Time", clockPh: "e.g. 830", addDose: "Add dose", removeDose: "Remove dose", dailyDose: "Daily dose",
+      planH: "Dosing schedule", doseLbl: "Dose", clockLbl: "Time", addDose: "Add dose", removeDose: "Remove dose", dailyDose: "Daily dose",
       railDose: "Dose", railSample: "Sampling", planFirst: "Enter dose and time in the schedule first.", planEmpty: "No doses entered",
       lastH: "Last dose taken", lastDayLbl: "Day of last dose", dayBefore: "Day before", sameDayL: "Same day", dayHint: "Relative to the sampling date.",
       otherTime: "Taken at a different time?", usePlan: "Use scheduled time", actualLbl: "Actual last intake", actualHint: "Does not change the dosing schedule.",
@@ -683,7 +683,7 @@
   function clockInput(i, f, label, extraAttr) {
     var s = S.samples[i];
     return '<div class="field"><label for="' + f + i + '">' + label + "</label>" +
-      '<input class="input clock' + inv(i, f) + '" id="' + f + i + '" data-f="' + f + '" data-clock="1" inputmode="numeric" autocomplete="off" placeholder="' + t("clockPh") + '" value="' + esc(s[f] || "") + '"' + (extraAttr || "") + "></div>";
+      '<input class="input clock' + inv(i, f) + '" id="' + f + i + '" data-f="' + f + '" type="time" autocomplete="off" value="' + esc(s[f] || "") + '"' + (extraAttr || "") + "></div>";
   }
   function unitField(i, f, label, unit, val, attrs) {
     return '<div class="field"><label for="' + f + i + '">' + label + '</label><div class="with-unit"><input class="input' + inv(i, f) + '" id="' + f + i + '" data-f="' + f + '" inputmode="decimal" autocomplete="off" value="' + esc(fmtInput(val)) + '"' + (attrs || "") + '><span class="unit">' + esc(unit) + "</span></div></div>";
@@ -743,7 +743,7 @@
     var d = drug(), E = errs(i);
     return '<div class="plan-row" data-row="' + r.id + '">' +
       '<div class="with-unit"><input class="input' + (E["dose_" + r.id] ? " invalid" : "") + '" data-pf="dose" inputmode="decimal" autocomplete="off" aria-label="' + esc(t("doseLbl")) + '" placeholder="' + t("doseLbl") + '" value="' + esc(fmtInput(r.dose)) + '"><span class="unit">' + doseUnit(d) + "</span></div>" +
-      '<input class="input clock' + (E["time_" + r.id] ? " invalid" : "") + '" data-pf="time" data-clock="1" inputmode="numeric" autocomplete="off" aria-label="' + esc(t("clockLbl")) + '" placeholder="' + t("clockPh") + '" value="' + esc(r.time || "") + '">' +
+      '<input class="input clock' + (E["time_" + r.id] ? " invalid" : "") + '" data-pf="time" type="time" autocomplete="off" aria-label="' + esc(t("clockLbl")) + '" value="' + esc(r.time || "") + '">' +
       (many ? '<button type="button" class="icon-btn sm" data-act="delRow" aria-label="' + esc(t("removeDose")) + '" title="' + esc(t("removeDose")) + '">' + ic("x") + "</button>" : '<span class="del-gap"></span>') +
       "</div>";
   }
@@ -994,35 +994,19 @@
     } else if (el.dataset.pf) {
       var r = rowOf(i, el); if (!r) return;
       if (el.dataset.pf === "dose") { r.dose = parseNum(el.value); clearErr(i, "dose_" + r.id); }
-      else { r.time = el.value; clearErr(i, "time_" + r.id); autoClock(el, function (c) { r.time = c; }); }
+      else { r.time = el.value; clearErr(i, "time_" + r.id); }
     } else if (el.dataset.f) {
       var f = el.dataset.f;
       if (f === "depotDose" || f === "interval") {
         s[f] = parseNum(el.value);
         if (f === "depotDose") [].forEach.call(el.closest(".field").querySelectorAll(".chip"), function (c) { c.setAttribute("aria-pressed", "false"); });
-      } else {
-        s[f] = el.value;
-        if (el.dataset.clock) autoClock(el, function (c) { s[f] = c; });
-      }
+      } else s[f] = el.value;
       clearErr(i, f);
     }
     refreshLive();
   });
-  // Hopp videre når et fullt klokkeslett er skrevet (f.eks. 0830)
-  function autoClock(el, setter) {
-    var c = PK.parseClock(el.value);
-    if (el.value.replace(/\D/g, "").length === 4 && c) { el.value = c; setter(c); focusNext(el); }
-  }
-  function focusNext(el) {
-    var all = [].slice.call(app.querySelectorAll('input:not([disabled]):not([type="date"]):not(#drugInput)')), k = all.indexOf(el);
-    if (k >= 0 && all[k + 1]) all[k + 1].focus();
-  }
   app.addEventListener("focusout", function (e) {
     var el = e.target, i = sampleOf(el); if (i == null || !S.samples[i]) return;
-    if (el.dataset && el.dataset.clock) {
-      var c = PK.parseClock(el.value);
-      if (c && el.value !== c) { el.value = c; if (el.dataset.pf) rowOf(i, el).time = c; else S.samples[i][el.dataset.f] = c; refreshLive(); }
-    }
     // Sorter når innskrivingen i en rad er ferdig (fokus forlater raden)
     var row = el.closest && el.closest(".plan-row");
     if (row && !(e.relatedTarget && row.contains(e.relatedTarget))) setTimeout(function () { sortPlanAnimated(i); }, 0);

@@ -32,7 +32,7 @@ Skjemaet er delt i rolige kort som vises etter hverandre når legemiddel er valg
   fortløpende) og målt konsentrasjon. Enheten kan byttes her, og verdier som
   allerede er skrevet inn regnes om.
 
-Klokkeslett skrives som tall (f.eks. 830). Nylig brukte legemidler huskes i
+Klokkeslett skrives i vanlige tidsfelt. Nylig brukte legemidler huskes i
 nettleseren på maskinen (ingen pasientdata).
 
 **Forventet konsentrasjon for dosen (AGNP)** regnes ut fra doseringsplanen:
