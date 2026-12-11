@@ -154,9 +154,8 @@ a { color: var(--primary); }
 .sugg-btn { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; display: grid; place-items: center; border: 0; border-radius: 8px; background: transparent; color: var(--text-muted); cursor: pointer; }
 .sugg-btn .ic { stroke: currentColor; stroke-width: 2; }
 .sugg-btn:hover, .sugg.open .sugg-btn { background: var(--surface-2); color: var(--text); }
-.sugg-pop { display: none; position: absolute; z-index: 30; left: 0; top: calc(100% + 6px); min-width: 100%; grid-template-columns: repeat(3, minmax(max-content, 1fr)); gap: 2px; padding: 6px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow-md); }
-.sugg-pop::before { content: ""; position: absolute; left: 0; right: 0; top: -8px; height: 8px; }
-.sugg.open .sugg-pop { display: grid; }
+.sugg-pop { display: none; }
+.portal .sugg-pop { display: grid; position: fixed; z-index: 50; grid-template-columns: repeat(3, minmax(max-content, 1fr)); gap: 2px; padding: 6px; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow-md); font-family: var(--font); }
 .sugg-h { grid-column: 1 / -1; font-size: 11.5px; color: var(--text-muted); padding: 2px 8px 4px; }
 .sugg-pop button { border: 0; background: transparent; border-radius: 8px; padding: 7px 10px; font-size: 13px; font-weight: 600; text-align: left; white-space: nowrap; cursor: pointer; font-variant-numeric: tabular-nums; }
 .sugg-pop button:hover, .sugg-pop button:focus-visible { background: var(--teal-soft); outline: none; }

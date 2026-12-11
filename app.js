@@ -714,7 +714,65 @@
       }).join("") + "</div>";
     return h + "</div>";
   }
-  function closeSugg(except) { [].forEach.call(app.querySelectorAll(".sugg.open"), function (el) { if (el !== except) { el.classList.remove("open"); el.querySelector(".sugg-btn").setAttribute("aria-expanded", "false"); } }); }
+
+  /* Forslagslisten flyttes ut i et eget lag (portal) øverst i siden mens den er åpen,
+     og legges over eller under feltet etter hvor det er plass i visningsområdet. */
+  var portal = document.createElement("div"); portal.className = "portal"; document.body.appendChild(portal);
+  function openWraps() { return [].slice.call(app.querySelectorAll(".sugg.open")); }
+  function placeSugg(w) {
+    var pop = w._pop; if (!pop) return;
+    var r = w.getBoundingClientRect(), gap = 6, vw = document.documentElement.clientWidth;
+    pop.style.minWidth = Math.round(r.width) + "px";
+    var ph = pop.offsetHeight, pw = pop.offsetWidth, below = window.innerHeight - r.bottom, up = below < ph + gap + 8 && r.top > below;
+    pop.dataset.side = up ? "top" : "bottom";
+    pop.style.top = Math.round(up ? r.top - ph - gap : r.bottom + gap) + "px";
+    pop.style.left = Math.round(Math.max(8, Math.min(r.left, vw - pw - 8))) + "px";
+  }
+  function setSugg(w, on) {
+    clearTimeout(w._t);
+    if (on === w.classList.contains("open")) return;
+    w.classList.toggle("open", on); w.querySelector(".sugg-btn").setAttribute("aria-expanded", String(on));
+    if (on) { var pop = w.querySelector(".sugg-pop"); pop._owner = w; w._pop = pop; portal.appendChild(pop); placeSugg(w); }
+    else { w._hover = false; if (w._pop) { w.appendChild(w._pop); w._pop = null; } }
+  }
+  function closeSugg(except) { openWraps().forEach(function (w) { if (w !== except) setSugg(w, false); }); }
+  function suggOf(el) { if (!el || !el.closest) return null; var p = el.closest(".sugg-pop"); return p && p._owner ? p._owner : el.closest(".sugg"); }
+  function inSugg(w, el) { return !!el && (w.contains(el) || (!!w._pop && w._pop.contains(el))); }
+  window.addEventListener("scroll", function () { openWraps().forEach(placeSugg); }, { passive: true });
+  window.addEventListener("resize", function () { openWraps().forEach(placeSugg); });
+  // Mus: listen vises når pekeren er over knappen, og blir stående så lenge pekeren er over feltet eller listen
+  document.addEventListener("pointerover", function (e) {
+    if (e.pointerType !== "mouse") return;
+    var w = suggOf(e.target); if (!w) return;
+    clearTimeout(w._t);
+    if (e.target.closest(".sugg-btn") && !w.classList.contains("open")) { closeSugg(w); setSugg(w, true); w._hover = true; }
+  });
+  document.addEventListener("pointerout", function (e) {
+    if (e.pointerType !== "mouse") return;
+    var w = suggOf(e.target); if (!w || !w.classList.contains("open") || inSugg(w, e.relatedTarget)) return;
+    w._t = setTimeout(function () { if (w._pop && w._pop.contains(document.activeElement)) return; setSugg(w, false); }, 200);
+  });
+  // Klikk/trykk på knappen åpner og lukker; valg i listen fyller inn dosen
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest('[data-act="sugg"], [data-act="pickDose"]'), w = b && suggOf(b);
+    if (!w) { if (!suggOf(e.target)) closeSugg(); return; }
+    closeSugg(w);
+    if (b.dataset.act === "sugg") {
+      if (w._hover) { w._hover = false; return; }
+      setSugg(w, !w.classList.contains("open"));
+      if (w._pop && e.detail === 0) w._pop.querySelector("button").focus();
+      return;
+    }
+    var i = sampleOf(w), s = S.samples[i], v = +b.dataset.v, row = w.closest("[data-row]");
+    setSugg(w, false);
+    if (row) { var r = s.plan.find(function (x) { return x.id === row.dataset.row; }); if (r) { r.dose = v; clearErr(i, "dose_" + r.id); } }
+    else { s.depotDose = v; clearErr(i, "depotDose"); }
+    rerenderKeep();
+  });
+  document.addEventListener("keydown", function (e) {
+    var w = e.key === "Escape" && openWraps()[0];
+    if (w) { setSugg(w, false); w.querySelector(".sugg-btn").focus(); }
+  });
 
   /* ---------- Tidspunkter for en prøve ---------- */
   function actualOf(s) { return s.actualOn ? { date: s.actualDate, time: s.actualTime } : null; }
@@ -899,6 +957,7 @@
 
   /* ---------- Hele skjemaet ---------- */
   function renderForm() {
+    portal.innerHTML = "";
     var d = drug(), h = '<div class="hero"><h1>' + t("heroTitle") + "</h1><p>" + t("heroText") + "</p></div>";
     h += '<p class="disclaimer">' + t("disclaimer") + "</p>";
     var rec = recentList();
@@ -1035,22 +1094,7 @@
     var row = el.closest && el.closest(".plan-row");
     if (row && !(e.relatedTarget && row.contains(e.relatedTarget))) setTimeout(function () { sortPlanAnimated(i); }, 0);
   });
-  document.addEventListener("click", function (e) { if (!app.contains(e.target)) closeSugg(); });
-  // Mus: forslagene vises når pekeren er over knappen, og blir stående så lenge pekeren er over feltet eller listen
-  function openSugg(w, on) { w.classList.toggle("open", on); w.querySelector(".sugg-btn").setAttribute("aria-expanded", String(on)); }
-  app.addEventListener("pointerover", function (e) {
-    if (e.pointerType !== "mouse") return;
-    var w = e.target.closest(".sugg"); if (!w) return;
-    clearTimeout(w._t);
-    if (e.target.closest(".sugg-btn") && !w.classList.contains("open")) { closeSugg(w); openSugg(w, true); w._hover = true; }
-  });
-  app.addEventListener("pointerout", function (e) {
-    if (e.pointerType !== "mouse") return;
-    var w = e.target.closest(".sugg"); if (!w || (e.relatedTarget && w.contains(e.relatedTarget))) return;
-    w._t = setTimeout(function () { if (w.contains(document.activeElement) && document.activeElement.closest(".sugg-pop")) return; openSugg(w, false); w._hover = false; }, 200);
-  });
   app.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && app.querySelector(".sugg.open")) { var o = app.querySelector(".sugg.open"); closeSugg(); o.querySelector(".sugg-btn").focus(); return; }
     if (e.key === "Enter" && e.target.tagName === "INPUT" && e.target.id !== "drugInput" && S.view === "form") { e.preventDefault(); e.target.blur(); submit(); }
   });
   app.addEventListener("change", function (e) {
@@ -1062,11 +1106,6 @@
     form: function (s, b, d) { s.form = b.dataset.v; if (s.form === "depot") pickDepot(d, s, s.depotId || d.depot[0].id); },
     formulation: function (s, b) { s.formulation = b.dataset.v; },
     depotId: function (s, b, d) { pickDepot(d, s, b.dataset.v); },
-    pickDose: function (s, b, d, i) {
-      var v = +b.dataset.v, row = b.closest("[data-row]");
-      if (row) { var r = s.plan.find(function (x) { return x.id === row.dataset.row; }); if (r) { r.dose = v; clearErr(i, "dose_" + r.id); } }
-      else { s.depotDose = v; clearErr(i, "depotDose"); }
-    },
     addRow: function (s, b, d, i) { var r = newRow(); s.plan.push(r); return function () { focusRow(i, r.id); }; },
     delRow: function (s, b, d, i) { var id = b.closest("[data-row]").dataset.row; s.plan = s.plan.filter(function (r) { return r.id !== id; }); if (!s.plan.length) s.plan.push(newRow()); if (s.lastId === id) s.lastId = null; },
     lastRow: function (s, b) { s.lastId = b.dataset.v; },
@@ -1083,11 +1122,8 @@
   };
   function pickDepot(d, s, id) { s.depotId = id; var p = depotOf(d, s); if (p && p.interval) s.interval = p.interval; if (p && p.doses && p.doses.indexOf(s.depotDose) < 0) s.depotDose = null; }
   app.addEventListener("click", function (e) {
-    var b = e.target.closest("[data-act]");
-    closeSugg(b && b.dataset.act === "sugg" ? b.closest(".sugg") : null);
-    if (!b) return;
+    var b = e.target.closest("[data-act]"); if (!b) return;
     var act = b.dataset.act, i = sampleOf(b), d = drug();
-    if (act === "sugg") { var w = b.closest(".sugg"), o = w._hover || !w.classList.contains("open"); w._hover = false; w.classList.toggle("open", o); b.setAttribute("aria-expanded", String(o)); if (o) { var f = w.querySelector(".sugg-pop button"); if (f && e.detail === 0) f.focus(); } return; }
     if (act === "chip") act = b.dataset.f;
     if (ACT[act]) {
       var after = ACT[act](S.samples[i], b, d, i);
@@ -1151,6 +1187,7 @@
      6. RESULTAT
      ------------------------------------------------------------------ */
   function renderResults() {
+    portal.innerHTML = "";
     var d = drug();
     if (!d) { S.view = "form"; return renderForm(); }
     var R0 = evaluate(d, S.samples[0]), R1 = S.samples.length > 1 ? evaluate(d, S.samples[1]) : null;
