@@ -145,6 +145,9 @@ a { color: var(--primary); }
 .with-unit .input { padding-right: 64px; }
 .with-unit .unit { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 13px; color: var(--text-muted); pointer-events: none; }
 .with-unit.narrow { max-width: 220px; }
+/* Konsentrasjon: plass til fem siffer (pluss «<» eller komma) og enheten */
+.with-unit.conc { width: calc(6ch + 12px + 64px); max-width: 100%; }
+.with-unit.conc .input { font-variant-numeric: tabular-nums; }
 .check { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; padding: 10px 0; }
 .check input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--teal); flex: none; }
 .check span small { display: block; color: var(--text-muted); font-size: 12px; }

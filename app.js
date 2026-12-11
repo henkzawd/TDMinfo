@@ -834,10 +834,10 @@
   }
   function concFields(i) {
     var d = drug(), s = S.samples[i];
-    var h = '<div class="grid">' + d.analytes.map(function (a) {
+    var h = '<div class="grid pair">' + d.analytes.map(function (a) {
       var v = s.values[a.key], shown = v != null && !isNaN(v) ? (s.lt[a.key] ? "<" : "") + fmtInput(toDisp(d, a.key, v)) : "";
       return '<div class="field"><label for="v' + i + a.key + '">' + (d.analytes.length > 1 ? esc(aname(a)) : t("measured")) + (a.optional ? ' <span class="opt">(' + t("optional") + ")</span>" : "") + "</label>" +
-        '<div class="with-unit"><input class="input' + inv(i, "v" + a.key) + '" id="v' + i + a.key + '" data-val="' + a.key + '" inputmode="decimal" autocomplete="off" value="' + esc(shown) + '"><span class="unit">' + unitLabel(d) + "</span></div></div>";
+        '<div class="with-unit conc"><input class="input' + inv(i, "v" + a.key) + '" id="v' + i + a.key + '" data-val="' + a.key + '" inputmode="decimal" autocomplete="off" value="' + esc(shown) + '"><span class="unit">' + unitLabel(d) + "</span></div></div>";
     }).join("") + "</div>";
     return h + '<div class="live-row" id="sum' + i + '">' + sumLive(d, s) + "</div>" + '<p class="hint">' + t("loqHint") + "</p>";
   }
