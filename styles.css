@@ -182,7 +182,7 @@ a { color: var(--primary); }
 
 /* Doseringsplan */
 .plan { display: grid; gap: 8px; justify-content: start; }
-.plan-row { display: grid; grid-template-columns: auto auto 36px; gap: 8px; align-items: center; will-change: transform; }
+.plan-row { display: grid; grid-template-columns: auto auto 36px; gap: 8px; align-items: center; }
 .plan-row .del-gap { width: 36px; }
 .icon-btn.sm { width: 36px; height: 36px; border-color: transparent; background: transparent; }
 .icon-btn.sm svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; }
@@ -242,7 +242,7 @@ a { color: var(--primary); }
 .btn.sm { min-height: 34px; padding: 5px 14px; font-size: 13px; border-radius: 10px; }
 
 /* Rolig avsløring av resten av skjemaet når legemiddel er valgt */
-.rest.reveal > * { animation: rise .42s cubic-bezier(.2,.7,.25,1) both; }
+.rest.reveal > * { animation: rise .42s cubic-bezier(.2,.7,.25,1) backwards; }
 .rest.reveal > :nth-child(2) { animation-delay: .05s; } .rest.reveal > :nth-child(3) { animation-delay: .1s; } .rest.reveal > :nth-child(n+4) { animation-delay: .15s; }
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .rest.reveal > * { animation: none; } .rail-dot { transition: none; } }

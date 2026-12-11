@@ -708,7 +708,7 @@
   function doseInput(attrs, val, unit, list, invalid) {
     var has = list.length > 0;
     var h = '<div class="with-unit dose' + (has ? " sugg" : "") + '"><input class="input' + (invalid ? " invalid" : "") + '" ' + attrs + ' inputmode="decimal" autocomplete="off" value="' + esc(fmtInput(val)) + '"><span class="unit">' + esc(unit) + "</span>";
-    if (has) h += '<button type="button" class="sugg-btn" data-act="sugg" aria-haspopup="true" aria-expanded="false" aria-label="' + esc(t("sugg")) + '" title="' + esc(t("sugg")) + '">' + ic("sugg", "ic sm") + "</button>" +
+    if (has) h += '<button type="button" class="sugg-btn" data-act="sugg" tabindex="-1" aria-haspopup="true" aria-expanded="false" aria-label="' + esc(t("sugg")) + '" title="' + esc(t("sugg")) + '">' + ic("sugg", "ic sm") + "</button>" +
       '<div class="sugg-pop" role="menu"><span class="sugg-h">' + t("sugg") + "</span>" + list.map(function (x) {
         return '<button type="button" role="menuitem" data-act="pickDose" data-v="' + x + '"' + (val === x ? ' aria-current="true"' : "") + ">" + esc(num(x) + " " + unit) + "</button>";
       }).join("") + "</div>";
@@ -1055,7 +1055,7 @@
     sorted.forEach(function (r) { var el = list.querySelector('[data-row="' + r.id + '"]'); if (el) list.appendChild(el); });
     if (act && list.contains(act) && document.activeElement !== act) { act.focus({ preventScroll: true }); if (sel) try { act.setSelectionRange(sel[0], sel[1]); } catch (e) {} }
     if (!reduceMotion && list.animate) els.forEach(function (el) {
-      var dy = first.get(el) - el.getBoundingClientRect().top;
+      var dy = Math.round(first.get(el) - el.getBoundingClientRect().top);
       if (Math.abs(dy) > 1) el.animate([{ transform: "translateY(" + dy + "px)" }, { transform: "none" }], { duration: 320, easing: "cubic-bezier(.2,.75,.25,1)" });
     });
     refreshLive();
