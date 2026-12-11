@@ -33,7 +33,7 @@
       lastH: "Siste dose tatt", lastDayLbl: "Dag for siste dose", dayBefore: "Dagen før", sameDayL: "Samme dag", dayHint: "Regnet fra prøvetakingsdatoen.",
       otherTime: "Tatt på et annet tidspunkt?", usePlan: "Bruk planlagt tidspunkt", actualLbl: "Faktisk siste inntak", actualHint: "Endrer ikke doseringsplanen.",
       depotProduct: "Depotpreparat", depotOther: "Annet depotpreparat", depotDose: "Dose per injeksjon", interval: "Intervall mellom injeksjoner", days: "dager",
-      stdInterval: "Vanlig intervall er {n} dager.", lastInj: "Siste injeksjon", otherDose: "Annen dose", injDate: "Dato for siste injeksjon",
+      stdInterval: "Vanlig intervall er {n} dager.", lastInj: "Siste injeksjon", otherDose: "Annen dose", sugg: "Vanlige doser", injDate: "Dato for siste injeksjon",
       sampleTimeH: "Prøvetakingstidspunkt", dateLbl: "Dato", concH: "Serumkonsentrasjon", loqHint: "Under kvantifiseringsgrensen skrives som f.eks. <5.",
       measured: "Målt konsentrasjon", optional: "valgfritt", recent: "Nylig brukt:",
       thOk: "{h} t fra siste dose til prøvetaking – passer ({w})", thBad: "{h} t fra siste dose til prøvetaking – utenfor anbefalt tidspunkt ({w})",
@@ -183,7 +183,7 @@
       lastH: "Last dose taken", lastDayLbl: "Day of last dose", dayBefore: "Day before", sameDayL: "Same day", dayHint: "Relative to the sampling date.",
       otherTime: "Taken at a different time?", usePlan: "Use scheduled time", actualLbl: "Actual last intake", actualHint: "Does not change the dosing schedule.",
       depotProduct: "Depot product", depotOther: "Other depot product", depotDose: "Dose per injection", interval: "Injection interval", days: "days",
-      stdInterval: "The usual interval is {n} days.", lastInj: "Last injection", otherDose: "Other dose", injDate: "Date of last injection",
+      stdInterval: "The usual interval is {n} days.", lastInj: "Last injection", otherDose: "Other dose", sugg: "Common doses", injDate: "Date of last injection",
       sampleTimeH: "Sampling time", dateLbl: "Date", concH: "Serum concentration", loqHint: "Enter values below the limit of quantification as e.g. <5.",
       measured: "Measured concentration", optional: "optional", recent: "Recently used:",
       thOk: "{h} h from last dose to sampling – suitable ({w})", thBad: "{h} h from last dose to sampling – outside recommended time ({w})",
@@ -656,7 +656,8 @@
     last: '<circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/>',
     conc: '<path d="M12 3.5c3.2 4 5.5 7 5.5 10a5.5 5.5 0 0 1-11 0c0-3 2.3-6 5.5-10z"/>',
     plus: '<path d="M12 6v12M6 12h12"/>',
-    x: '<path d="M7 7l10 10M17 7L7 17"/>'
+    x: '<path d="M7 7l10 10M17 7L7 17"/>',
+    sugg: '<path d="M7 10l5 5 5-5"/>'
   };
   function pad2(n) { return (n < 10 ? "0" : "") + n; }
   function ic(k, cls) { return '<svg class="' + (cls || "ic") + '" viewBox="0 0 24 24" aria-hidden="true">' + IC[k] + "</svg>"; }
@@ -688,6 +689,32 @@
   function unitField(i, f, label, unit, val, attrs) {
     return '<div class="field"><label for="' + f + i + '">' + label + '</label><div class="with-unit"><input class="input' + inv(i, f) + '" id="' + f + i + '" data-f="' + f + '" inputmode="decimal" autocomplete="off" value="' + esc(fmtInput(val)) + '"' + (attrs || "") + '><span class="unit">' + esc(unit) + "</span></div></div>";
   }
+
+  /* ---------- Doseforslag (samme utvalg som før: preparatomtale/OUS-doser) ---------- */
+  var NICE = [0.5, 1, 1.5, 2, 2.5, 3, 4, 5, 6, 7.5, 9, 10, 12.5, 15, 20, 25, 30, 37.5, 40, 50, 60, 75, 80, 100, 120, 125, 150, 175, 200, 225, 250, 300, 375, 400, 450, 500, 600, 800, 1000, 1200];
+  function doseSuggestions(d, s) {
+    if (s.form === "depot") { var p = depotOf(d, s); return p && p.doses ? p.doses : []; }
+    if (d.id === "litium") return [6, 12, 18, 24];
+    var list = d.doseTab ? d.doseTab.doses.slice() : null;
+    if (!list) {
+      var r = d.ous.dose || d.ous.doseSpc || (d.id === "lamotrigin" ? [25, 300] : null);
+      if (!r) return [];
+      list = NICE.filter(function (x) { return x >= r[0] - 1e-9 && x <= r[1] + 1e-9; });
+    }
+    if (list.length > 9) { var step = (list.length - 1) / 8, out = []; for (var k = 0; k < 9; k++) out.push(list[Math.round(k * step)]); list = out.filter(function (x, j, a) { return a.indexOf(x) === j; }); }
+    return list;
+  }
+  // Dosefelt med en liten knapp inni som viser forslagene ved hover eller trykk
+  function doseInput(attrs, val, unit, list, invalid) {
+    var has = list.length > 0;
+    var h = '<div class="with-unit dose' + (has ? " sugg" : "") + '"><input class="input' + (invalid ? " invalid" : "") + '" ' + attrs + ' inputmode="decimal" autocomplete="off" value="' + esc(fmtInput(val)) + '"><span class="unit">' + esc(unit) + "</span>";
+    if (has) h += '<button type="button" class="sugg-btn" data-act="sugg" aria-haspopup="true" aria-expanded="false" aria-label="' + esc(t("sugg")) + '" title="' + esc(t("sugg")) + '">' + ic("sugg", "ic sm") + "</button>" +
+      '<div class="sugg-pop" role="menu"><span class="sugg-h">' + t("sugg") + "</span>" + list.map(function (x) {
+        return '<button type="button" role="menuitem" data-act="pickDose" data-v="' + x + '"' + (val === x ? ' aria-current="true"' : "") + ">" + esc(num(x) + " " + unit) + "</button>";
+      }).join("") + "</div>";
+    return h + "</div>";
+  }
+  function closeSugg(except) { [].forEach.call(app.querySelectorAll(".sugg.open"), function (el) { if (el !== except) { el.classList.remove("open"); el.querySelector(".sugg-btn").setAttribute("aria-expanded", "false"); } }); }
 
   /* ---------- Tidspunkter for en prøve ---------- */
   function actualOf(s) { return s.actualOn ? { date: s.actualDate, time: s.actualTime } : null; }
@@ -742,7 +769,7 @@
   function planRowHtml(i, r, many) {
     var d = drug(), E = errs(i);
     return '<div class="plan-row" data-row="' + r.id + '">' +
-      '<div class="with-unit"><input class="input' + (E["dose_" + r.id] ? " invalid" : "") + '" data-pf="dose" inputmode="decimal" autocomplete="off" aria-label="' + esc(t("doseLbl")) + '" placeholder="' + t("doseLbl") + '" value="' + esc(fmtInput(r.dose)) + '"><span class="unit">' + doseUnit(d) + "</span></div>" +
+      doseInput('data-pf="dose" aria-label="' + esc(t("doseLbl")) + '" placeholder="' + t("doseLbl") + '"', r.dose, doseUnit(d), doseSuggestions(d, S.samples[i]), E["dose_" + r.id]) +
       '<input class="input clock' + (E["time_" + r.id] ? " invalid" : "") + '" data-pf="time" type="time" autocomplete="off" aria-label="' + esc(t("clockLbl")) + '" value="' + esc(r.time || "") + '">' +
       (many ? '<button type="button" class="icon-btn sm" data-act="delRow" aria-label="' + esc(t("removeDose")) + '" title="' + esc(t("removeDose")) + '">' + ic("x") + "</button>" : '<span class="del-gap"></span>') +
       "</div>";
@@ -795,10 +822,8 @@
   function depotPlan(i) {
     var d = drug(), s = S.samples[i], pd = depotOf(d, s);
     var h = '<div class="field"><span class="lbl">' + t("depotProduct") + "</span>" + chipsRow(d.depot.map(function (p) { return chip("depotId", p.id, p.name, s.depotId === p.id); }).join("") + chip("depotId", "other", t("depotOther"), s.depotId === "other")) + "</div>";
-    var dc = pd && pd.doses ? pd.doses : [];
     h += '<div class="field"><label for="depotDose' + i + '">' + t("depotDose") + "</label>" +
-      chipsRow(dc.map(function (x) { return chip("depotDose", x, num(x) + " mg", s.depotDose === x); }).join("")) +
-      '<div class="with-unit narrow"><input class="input' + inv(i, "depotDose") + '" id="depotDose' + i + '" data-f="depotDose" inputmode="decimal" autocomplete="off" placeholder="' + (dc.length ? t("otherDose") : "") + '" value="' + esc(dc.indexOf(s.depotDose) < 0 ? fmtInput(s.depotDose) : "") + '"><span class="unit">mg</span></div></div>';
+      doseInput('id="depotDose' + i + '" data-f="depotDose"', s.depotDose, "mg", doseSuggestions(d, s), errs(i).depotDose) + "</div>";
     h += '<div class="field"><label for="interval' + i + '">' + t("interval") + '</label><div class="with-unit narrow"><input class="input' + inv(i, "interval") + '" id="interval' + i + '" data-f="interval" inputmode="decimal" autocomplete="off" value="' + esc(fmtInput(s.interval)) + '"><span class="unit">' + t("days") + "</span></div>" +
       (pd && pd.interval ? '<p class="hint">' + fill(t("stdInterval"), { n: num(pd.interval) }) + "</p>" : "") + "</div>";
     return h;
@@ -999,7 +1024,6 @@
       var f = el.dataset.f;
       if (f === "depotDose" || f === "interval") {
         s[f] = parseNum(el.value);
-        if (f === "depotDose") [].forEach.call(el.closest(".field").querySelectorAll(".chip"), function (c) { c.setAttribute("aria-pressed", "false"); });
       } else s[f] = el.value;
       clearErr(i, f);
     }
@@ -1011,7 +1035,22 @@
     var row = el.closest && el.closest(".plan-row");
     if (row && !(e.relatedTarget && row.contains(e.relatedTarget))) setTimeout(function () { sortPlanAnimated(i); }, 0);
   });
+  document.addEventListener("click", function (e) { if (!app.contains(e.target)) closeSugg(); });
+  // Mus: forslagene vises når pekeren er over knappen, og blir stående så lenge pekeren er over feltet eller listen
+  function openSugg(w, on) { w.classList.toggle("open", on); w.querySelector(".sugg-btn").setAttribute("aria-expanded", String(on)); }
+  app.addEventListener("pointerover", function (e) {
+    if (e.pointerType !== "mouse") return;
+    var w = e.target.closest(".sugg"); if (!w) return;
+    clearTimeout(w._t);
+    if (e.target.closest(".sugg-btn") && !w.classList.contains("open")) { closeSugg(w); openSugg(w, true); w._hover = true; }
+  });
+  app.addEventListener("pointerout", function (e) {
+    if (e.pointerType !== "mouse") return;
+    var w = e.target.closest(".sugg"); if (!w || (e.relatedTarget && w.contains(e.relatedTarget))) return;
+    w._t = setTimeout(function () { if (w.contains(document.activeElement) && document.activeElement.closest(".sugg-pop")) return; openSugg(w, false); w._hover = false; }, 200);
+  });
   app.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && app.querySelector(".sugg.open")) { var o = app.querySelector(".sugg.open"); closeSugg(); o.querySelector(".sugg-btn").focus(); return; }
     if (e.key === "Enter" && e.target.tagName === "INPUT" && e.target.id !== "drugInput" && S.view === "form") { e.preventDefault(); e.target.blur(); submit(); }
   });
   app.addEventListener("change", function (e) {
@@ -1023,7 +1062,11 @@
     form: function (s, b, d) { s.form = b.dataset.v; if (s.form === "depot") pickDepot(d, s, s.depotId || d.depot[0].id); },
     formulation: function (s, b) { s.formulation = b.dataset.v; },
     depotId: function (s, b, d) { pickDepot(d, s, b.dataset.v); },
-    depotDose: function (s, b) { s.depotDose = +b.dataset.v; },
+    pickDose: function (s, b, d, i) {
+      var v = +b.dataset.v, row = b.closest("[data-row]");
+      if (row) { var r = s.plan.find(function (x) { return x.id === row.dataset.row; }); if (r) { r.dose = v; clearErr(i, "dose_" + r.id); } }
+      else { s.depotDose = v; clearErr(i, "depotDose"); }
+    },
     addRow: function (s, b, d, i) { var r = newRow(); s.plan.push(r); return function () { focusRow(i, r.id); }; },
     delRow: function (s, b, d, i) { var id = b.closest("[data-row]").dataset.row; s.plan = s.plan.filter(function (r) { return r.id !== id; }); if (!s.plan.length) s.plan.push(newRow()); if (s.lastId === id) s.lastId = null; },
     lastRow: function (s, b) { s.lastId = b.dataset.v; },
@@ -1040,8 +1083,11 @@
   };
   function pickDepot(d, s, id) { s.depotId = id; var p = depotOf(d, s); if (p && p.interval) s.interval = p.interval; if (p && p.doses && p.doses.indexOf(s.depotDose) < 0) s.depotDose = null; }
   app.addEventListener("click", function (e) {
-    var b = e.target.closest("[data-act]"); if (!b) return;
+    var b = e.target.closest("[data-act]");
+    closeSugg(b && b.dataset.act === "sugg" ? b.closest(".sugg") : null);
+    if (!b) return;
     var act = b.dataset.act, i = sampleOf(b), d = drug();
+    if (act === "sugg") { var w = b.closest(".sugg"), o = w._hover || !w.classList.contains("open"); w._hover = false; w.classList.toggle("open", o); b.setAttribute("aria-expanded", String(o)); if (o) { var f = w.querySelector(".sugg-pop button"); if (f && e.detail === 0) f.focus(); } return; }
     if (act === "chip") act = b.dataset.f;
     if (ACT[act]) {
       var after = ACT[act](S.samples[i], b, d, i);
