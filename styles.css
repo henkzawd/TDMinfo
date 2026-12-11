@@ -124,7 +124,9 @@ a { color: var(--primary); }
 .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .grid .full { grid-column: 1 / -1; }
 .grid .field { margin: 0; }
-@media (max-width: 560px) { .grid { grid-template-columns: 1fr; } .grid.pair { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 10px; } }
+@media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+/* Dato og klokkeslett side om side, hver bare så bred som innholdet */
+.grid.pair { display: flex; flex-wrap: wrap; gap: 12px 16px; }
 .field { margin-bottom: 14px; }
 .field:last-child { margin-bottom: 0; }
 .field label, .field .lbl, .lbl { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
@@ -161,13 +163,13 @@ a { color: var(--primary); }
 .form-choice:not(:empty) { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
 
 /* Doseringsplan */
-.plan { display: grid; gap: 8px; max-width: 440px; }
-.plan-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 36px; gap: 8px; align-items: center; will-change: transform; }
+.plan { display: grid; gap: 8px; justify-content: start; }
+.plan-row { display: grid; grid-template-columns: 150px auto 36px; gap: 8px; align-items: center; will-change: transform; }
 .plan-row .del-gap { width: 36px; }
 .icon-btn.sm { width: 36px; height: 36px; border-color: transparent; background: transparent; }
 .icon-btn.sm svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; }
 .icon-btn.sm:hover { background: var(--surface-2); }
-.plan-foot { max-width: 404px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 10px; }
+.plan-foot { max-width: 360px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 10px; }
 .daily { font-size: 14px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .daily b { color: var(--text); font-weight: 700; }
 .link-btn { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; padding: 6px 2px; color: var(--teal); font-weight: 600; font-size: 14px; cursor: pointer; border-radius: 8px; }
@@ -359,6 +361,7 @@ details.card[open] > summary { margin-bottom: 12px; }
 .recent { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; font-size: 13px; color: var(--text-muted); }
 .recent > span { margin-right: 2px; }
 .input.clock { font-variant-numeric: tabular-nums; letter-spacing: .02em; }
-input[type="time"].input, input[type="date"].input { -webkit-appearance: none; appearance: none; min-width: 0; }
+/* Dato- og klokkefelt: akkurat så brede som verdien og velger-knappen krever */
+input[type="time"].input, input[type="date"].input { width: auto; max-width: 100%; }
 input[type="time"]::-webkit-date-and-time-value, input[type="date"]::-webkit-date-and-time-value { text-align: left; }
 .err-text.right { text-align: right; }
