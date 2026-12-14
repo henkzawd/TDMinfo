@@ -22,6 +22,7 @@
   --iv-slate: #a9b7cb; --iv-slate-line: #4d6487; --iv-slate-soft: #e6ebf2;
   --iv-track: #e4eaf0; --iv-grid: #e3e9ef; --mk: #0f2537;
   --lim-alert: #c26a00; --lim-tox: #c1352b;
+  --lim-alert-ink: #8f4d00; --lim-tox-ink: #a12a22;
   --agnp: #2f6fb0;
   --agnp-soft: rgba(47, 111, 176, 0.18);
   --ok: #1d7f57;
@@ -51,7 +52,7 @@
     --iv-teal: #3f8a87; --iv-teal-line: #86cdc9; --iv-teal-soft: #173a3d;
     --iv-slate: #5c6f8c; --iv-slate-line: #adbdd6; --iv-slate-soft: #1f2e40;
     --iv-track: #213547; --iv-grid: #1d3143; --mk: #f1f6fa;
-    --lim-alert: #f0a04b; --lim-tox: #ff7a70;
+    --lim-alert: #f0a04b; --lim-tox: #ff7a70; --lim-alert-ink: #f0a04b; --lim-tox-ink: #ff7a70;
     --ok: #57c995; --ok-bg: #12352a; --info: #8fbde6; --info-bg: #15293b;
     --warn: #ecc066; --warn-bg: #3a2e10; --err: #f08a84; --err-bg: #3d1717;
     --marker-prev: #8ea3b6;
@@ -69,7 +70,7 @@
   --iv-teal: #3f8a87; --iv-teal-line: #86cdc9; --iv-teal-soft: #173a3d;
   --iv-slate: #5c6f8c; --iv-slate-line: #adbdd6; --iv-slate-soft: #1f2e40;
   --iv-track: #213547; --iv-grid: #1d3143; --mk: #f1f6fa;
-  --lim-alert: #f0a04b; --lim-tox: #ff7a70;
+  --lim-alert: #f0a04b; --lim-tox: #ff7a70; --lim-alert-ink: #f0a04b; --lim-tox-ink: #ff7a70;
   --ok: #57c995; --ok-bg: #12352a; --info: #8fbde6; --info-bg: #15293b;
   --warn: #ecc066; --warn-bg: #3a2e10; --err: #f08a84; --err-bg: #3d1717;
   --marker-prev: #8ea3b6;
@@ -316,11 +317,9 @@ a { color: var(--primary); }
 .xpills { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; padding: 0; }
 .xpill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 8px; border-radius: 8px; font-size: 13px; font-weight: 600; border: 1px solid; }
 .xpill .ic { width: 16px; height: 16px; stroke: currentColor; }
-.xpill.alert { color: var(--lim-alert); border-color: color-mix(in srgb, var(--lim-alert) 45%, transparent); background: color-mix(in srgb, var(--lim-alert) 10%, var(--surface)); }
-.xpill.tox { color: var(--lim-tox); border-color: color-mix(in srgb, var(--lim-tox) 45%, transparent); background: color-mix(in srgb, var(--lim-tox) 10%, var(--surface)); }
-:root:not([data-theme="dark"]) .xpill.alert { color: #8f4d00; }
-:root:not([data-theme="dark"]) .xpill.tox { color: #a12a22; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .xpill.alert { color: var(--lim-alert); } :root:not([data-theme="light"]) .xpill.tox { color: var(--lim-tox); } }
+.xpill.alert, .lpill.alert { --lc: var(--lim-alert); --lk: var(--lim-alert-ink); }
+.xpill.tox, .lpill.tox { --lc: var(--lim-tox); --lk: var(--lim-tox-ink); }
+.xpill { color: var(--lk); border-color: color-mix(in srgb, var(--lc) 45%, transparent); background: color-mix(in srgb, var(--lc) 10%, var(--surface)); }
 
 .timeline-wrap { position: relative; width: 100%; }
 .timeline-wrap svg { display: block; width: 100%; height: auto; overflow: visible; }
@@ -332,8 +331,6 @@ a { color: var(--primary); }
 .timeline-wrap .lb.sub { font-weight: 500; }
 .timeline-wrap .lcap { font-size: 12.5px; font-weight: 650; fill: var(--text); }
 .timeline-wrap .ltick { font-size: 11px; fill: var(--text-muted); }
-.timeline-wrap .llim { font-size: 11px; font-weight: 650; }
-.timeline-wrap .llim.alert { fill: var(--lim-alert); } .timeline-wrap .llim.tox { fill: var(--lim-tox); }
 .timeline-wrap .trk { stroke: var(--iv-track); stroke-width: 2; stroke-linecap: round; }
 .timeline-wrap .grid { stroke: var(--iv-grid); stroke-dasharray: 2 3; }
 .timeline-wrap .div { stroke: var(--border); }
@@ -365,16 +362,30 @@ a { color: var(--primary); }
 .qhelp:hover, .qhelp.on { color: var(--teal); }
 .qhelp:hover .q-o, .qhelp.on .q-o { fill: var(--teal-soft); }
 .qhelp:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
-.qhelp.sm { width: 14px; height: 14px; margin-top: -7px; }
-.qhelp.inl { position: relative; display: inline-block; vertical-align: middle; margin: 0 0 0 2px; }
 @media (prefers-reduced-motion: reduce) { .qhelp .q-o { transition: none; } }
 .vpill.val { font-size: 12.5px; font-weight: 700; color: var(--text); }
 .whisk { stroke: var(--mk); stroke-width: 1.5; }
 .arrow { fill: none; stroke: var(--mk); stroke-width: 1.5; stroke-linejoin: round; }
-.offscale { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 6px 0 0; font-size: 12.5px; color: var(--text-muted); }
-.osi { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
-.osi i { width: 2px; height: 12px; background: currentColor; }
-.osi.alert { color: var(--lim-alert); } .osi.tox { color: var(--lim-tox); }
+/* Grensepiller: symbol og navn til venstre, grenseverdien i et eget felt til høyre */
+.lpill { display: inline-flex; align-items: stretch; height: 22px; padding: 0; border: 1px solid color-mix(in srgb, var(--lc) 50%, transparent); border-radius: 999px; overflow: hidden; background: color-mix(in srgb, var(--lc) 9%, var(--surface)); color: var(--lk); font: 600 11.5px/1 var(--font); white-space: nowrap; cursor: help; transition: background-color .12s, border-color .12s; }
+.lpill .lp-l { display: inline-flex; align-items: center; gap: 5px; padding: 0 8px 0 7px; }
+.lpill .lp-l svg { width: 13px; height: 13px; flex: none; }
+.lpill .lp-v { display: inline-flex; align-items: center; gap: 3px; padding: 0 9px 0 8px; border-left: 1px solid color-mix(in srgb, var(--lc) 40%, transparent); background: color-mix(in srgb, var(--lc) 18%, var(--surface)); font-weight: 750; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+.lpill .lp-v small { font-size: 10.5px; font-weight: 600; opacity: .8; }
+.lpill .lp-v svg { width: 10px; height: 10px; margin-left: 2px; }
+.lpill:hover, .lpill.on { border-color: var(--lc); background: color-mix(in srgb, var(--lc) 16%, var(--surface)); }
+.lpill:focus-visible { outline: 2px solid var(--lc); outline-offset: 2px; }
+/* Alvorlig/dødelig forgiftning: mørk, fylt pille som skiller seg tydelig ut */
+.lpill.fatal { --lf: color-mix(in srgb, var(--lim-tox) 62%, #160404); border-color: var(--lf); background: var(--lf); color: #fff; }
+.lpill.fatal .lp-v { border-left-color: rgba(255, 255, 255, .22); background: rgba(0, 0, 0, .28); }
+.lpill.fatal:hover, .lpill.fatal.on { background: color-mix(in srgb, var(--lf) 85%, #000); }
+.vhelp .lpill { position: absolute; pointer-events: auto; }
+.lpill-measure { position: absolute; left: -9999px; top: 0; visibility: hidden; }
+.offscale { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; margin: 8px 0 0; }
+/* Smal skjerm: lang tekst brytes inne i pillen i stedet for å gå utenfor kortet */
+.offscale .lpill { max-width: 100%; height: auto; min-height: 22px; }
+.offscale .lpill .lp-l > span { white-space: normal; text-align: left; line-height: 1.25; padding: 3px 0; }
+@media (prefers-reduced-motion: reduce) { .lpill { transition: none; } }
 @media (max-width: 520px) { .cvals.big .cval-v .n { font-size: 28px; } .cvals { gap: 6px 24px; } }
 
 .kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
