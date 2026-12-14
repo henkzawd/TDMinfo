@@ -1733,6 +1733,8 @@
     });
     return out.length ? '<ul class="xpills">' + out.join("") + "</ul>" : "";
   }
+  // «?»-symbolet tegnes som vektorfigur, så det er midtstilt i alle zoomnivåer
+  var QSVG = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle class="q-o" cx="8" cy="8" r="7.3"/><path class="q-m" d="M5.9 6.1C5.9 4.9 6.9 4.1 8 4.1S10.1 4.9 10.1 6C10.1 7.4 8 7.6 8 9.2"/><circle class="q-d" cx="8" cy="11.6" r=".95"/></svg>';
   var XICON = '<svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 15.5H3z"/><path d="M12 10v4.5"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg>';
 
   // Målt verdi (stor øverst, mindre over hver tilleggsgraf)
@@ -1824,8 +1826,11 @@
     var tips = {}, tid = 0, uid = "c" + (++chartUid);
     // Forklaringer åpnes bare fra «?»-knapper til høyre for etiketten de hører til
     var helps = [];
-    function helpBtn(html, about, cls) { tid++; tips["t" + tid] = html; return '<button type="button" class="qhelp' + (cls ? " " + cls : "") + '" data-tip="t' + tid + '" aria-label="' + esc(fill(t("helpAbout"), { x: about })) + '"'; }
-    function help(x, cy, html, about, cls) { helps.push(helpBtn(html, about, cls) + ' style="left:' + Math.round(x) + "px;top:" + Math.round(cy) + 'px">?</button>'); }
+    function helpBtn(html, about, cls, style) {
+      tid++; tips["t" + tid] = html;
+      return '<button type="button" class="qhelp' + (cls ? " " + cls : "") + '" data-tip="t' + tid + '" aria-label="' + esc(fill(t("helpAbout"), { x: about })) + '"' + (style ? ' style="' + style + '"' : "") + ">" + QSVG + "</button>";
+    }
+    function help(x, cy, html, about, cls) { helps.push(helpBtn(html, about, cls, "left:" + Math.round(x) + "px;top:" + Math.round(cy) + "px")); }
     var QW = 22;
     function lblW(r) { return textW(r.lbl, 12.5, r.lg ? 600 : 500) + (r.tag ? 5 + textW(r.tag, 12, 400) : 0); }
     function T(x, y, txt, cls, anchor) { return '<text x="' + x + '" y="' + y + '" class="' + cls + '"' + (anchor ? ' text-anchor="' + anchor + '"' : "") + ">" + esc(txt) + "</text>"; }
@@ -2009,7 +2014,7 @@
     var off = vis.filter(function (L) { return L.off; });
     if (offEl) {
       offEl.hidden = !off.length;
-      offEl.innerHTML = off.length ? "<span>" + t("offScale") + "</span> " + off.map(function (L) { return '<span class="osi ' + L.sev + '"><i></i>' + esc(L.label + " " + cfmt(d, q, L.n)) + " →" + helpBtn(L.tip, t("limTip")[L.k], "inl") + ">?</button></span>"; }).join(" ") : "";
+      offEl.innerHTML = off.length ? "<span>" + t("offScale") + "</span> " + off.map(function (L) { return '<span class="osi ' + L.sev + '"><i></i>' + esc(L.label + " " + cfmt(d, q, L.n)) + " →" + helpBtn(L.tip, t("limTip")[L.k], "inl") + "</span>"; }).join(" ") : "";
       offEl._tips = tips;
     }
   }

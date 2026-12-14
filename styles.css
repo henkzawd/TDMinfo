@@ -356,13 +356,18 @@ a { color: var(--primary); }
 .vpill.mid { transform: translateX(-50%); }
 /* «?»-knapper: eneste sted i grafen som åpner en forklaring */
 .vhelp { position: absolute; inset: 0; pointer-events: none; }
-.qhelp { position: absolute; pointer-events: auto; display: inline-grid; place-items: center; width: 16px; height: 16px; margin-top: -8px; padding: 0; border: 1.25px solid currentColor; border-radius: 50%; background: var(--surface); color: var(--text-muted); font: 700 10.5px/1 var(--font); cursor: help; transition: color .12s, background-color .12s; }
+.qhelp { position: absolute; pointer-events: auto; display: block; width: 16px; height: 16px; margin-top: -8px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--text-muted); cursor: help; }
+.qhelp svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.qhelp .q-o { fill: var(--surface); stroke: currentColor; stroke-width: 1.3; transition: fill .12s; }
+.qhelp .q-m { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.qhelp .q-d { fill: currentColor; }
 .qhelp::before { content: ""; position: absolute; inset: -7px; border-radius: 50%; }
-.qhelp:hover, .qhelp.on { color: var(--teal); background: var(--teal-soft); }
+.qhelp:hover, .qhelp.on { color: var(--teal); }
+.qhelp:hover .q-o, .qhelp.on .q-o { fill: var(--teal-soft); }
 .qhelp:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
-.qhelp.sm { width: 14px; height: 14px; margin-top: -7px; font-size: 9.5px; }
-.qhelp.inl { position: relative; margin: 0 0 0 2px; }
-@media (prefers-reduced-motion: reduce) { .qhelp { transition: none; } }
+.qhelp.sm { width: 14px; height: 14px; margin-top: -7px; }
+.qhelp.inl { position: relative; display: inline-block; vertical-align: middle; margin: 0 0 0 2px; }
+@media (prefers-reduced-motion: reduce) { .qhelp .q-o { transition: none; } }
 .vpill.val { font-size: 12.5px; font-weight: 700; color: var(--text); }
 .whisk { stroke: var(--mk); stroke-width: 1.5; }
 .arrow { fill: none; stroke: var(--mk); stroke-width: 1.5; stroke-linejoin: round; }
