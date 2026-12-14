@@ -8,7 +8,8 @@ laboratoriets kontroller). Under kommer en graf med én rad per område på en
 felles skala fra 0:
 
 - OUS referanseområde (alltid) og AGNP 2026 terapeutisk område
-- forventet område for dosen (OUS-data og AGNP), gruppert per prøve
+- forventet konsentrasjon ved døgndosen (OUS og AGNP), gruppert per døgndose;
+  har begge prøvene samme døgndose, vises dette bare én gang
 - OUS ringegrense, toksisk grense og AGNP varslingsgrense som smale streker
 
 Prøven vises som en prikk med feilmargin og en loddrett strek gjennom radene.
@@ -18,7 +19,9 @@ grenser vises alltid. Grenser som ligger langt utenfor det viktige området
 listes under grafen i stedet for å presse sammen skalaen. Når et område gjelder
 et annet stoff enn det som er målt (f.eks. AGNP for mianserin alene), vises det
 i en egen graf med sin egen målte verdi. Områder som ikke passer med
-prøvetidspunktet er skravert og merket.
+prøvetidspunktet er skravert og merket. Forklaringer åpnes bare fra de små
+«?»-knappene til høyre for hver etikett (pek eller trykk), og vises i en boble
+over eller under knappen etter hvor det er plass.
 
 Skjemaet er delt i rolige kort som vises etter hverandre når legemiddel er valgt:
 

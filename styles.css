@@ -325,12 +325,12 @@ a { color: var(--primary); }
 .timeline-wrap { position: relative; width: 100%; }
 .timeline-wrap svg { display: block; width: 100%; height: auto; overflow: visible; }
 .timeline-wrap text { font-family: var(--font); font-variant-numeric: tabular-nums; }
-.tl-hit { cursor: help; }
 .timeline-wrap .lb { font-size: 12.5px; font-weight: 600; fill: var(--text); }
 .timeline-wrap .lr, .timeline-wrap .lunit { font-size: 12px; fill: var(--text-muted); }
 .timeline-wrap .lw { font-size: 11.5px; font-weight: 600; fill: var(--warn); }
 .timeline-wrap .lna { font-size: 12px; font-style: italic; fill: var(--text-muted); }
-.timeline-wrap .lcap { font-size: 12px; font-weight: 600; fill: var(--text-muted); }
+.timeline-wrap .lb.sub { font-weight: 500; }
+.timeline-wrap .lcap { font-size: 12.5px; font-weight: 650; fill: var(--text); }
 .timeline-wrap .ltick { font-size: 11px; fill: var(--text-muted); }
 .timeline-wrap .llim { font-size: 11px; font-weight: 650; }
 .timeline-wrap .llim.alert { fill: var(--lim-alert); } .timeline-wrap .llim.tox { fill: var(--lim-tox); }
@@ -354,6 +354,15 @@ a { color: var(--primary); }
 .vpill { position: absolute; height: 18px; line-height: 18px; padding: 0 6px; border-radius: 6px; white-space: nowrap; font-size: 11.5px; font-weight: 600; color: var(--text-muted); font-variant-numeric: tabular-nums; background: color-mix(in srgb, var(--surface) 70%, transparent); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
 .vpill.end { transform: translateX(-100%); }
 .vpill.mid { transform: translateX(-50%); }
+/* «?»-knapper: eneste sted i grafen som åpner en forklaring */
+.vhelp { position: absolute; inset: 0; pointer-events: none; }
+.qhelp { position: absolute; pointer-events: auto; display: inline-grid; place-items: center; width: 16px; height: 16px; margin-top: -8px; padding: 0; border: 1.25px solid currentColor; border-radius: 50%; background: var(--surface); color: var(--text-muted); font: 700 10.5px/1 var(--font); cursor: help; transition: color .12s, background-color .12s; }
+.qhelp::before { content: ""; position: absolute; inset: -7px; border-radius: 50%; }
+.qhelp:hover, .qhelp.on { color: var(--teal); background: var(--teal-soft); }
+.qhelp:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.qhelp.sm { width: 14px; height: 14px; margin-top: -7px; font-size: 9.5px; }
+.qhelp.inl { position: relative; margin: 0 0 0 2px; }
+@media (prefers-reduced-motion: reduce) { .qhelp { transition: none; } }
 .vpill.val { font-size: 12.5px; font-weight: 700; color: var(--text); }
 .whisk { stroke: var(--mk); stroke-width: 1.5; }
 .arrow { fill: none; stroke: var(--mk); stroke-width: 1.5; stroke-linejoin: round; }
@@ -406,6 +415,9 @@ details.card[open] > summary { margin-bottom: 12px; }
 
 /* Tooltip */
 .tip { position: fixed; z-index: 100; max-width: min(320px, calc(100vw - 24px)); background: var(--text); color: var(--bg); padding: 10px 12px; border-radius: 10px; font-size: 13px; line-height: 1.45; box-shadow: var(--shadow-md); pointer-events: none; }
+.tip::after { content: ""; position: absolute; left: var(--ax, 50%); width: 12px; height: 12px; background: inherit; border-radius: 2px; transform: translateX(-50%) rotate(45deg); }
+.tip[data-side="top"]::after { bottom: -5px; }
+.tip[data-side="bottom"]::after { top: -5px; }
 .tip b { display: block; margin-bottom: 2px; }
 .tip .muted { opacity: .75; }
 
