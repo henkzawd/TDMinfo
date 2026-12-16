@@ -2,27 +2,33 @@
 
 TDMinfo er en nettside for leger som har rekvirert serumkonsentrasjon av
 psykofarmaka. Man velger legemiddel, skriver inn dose, når siste dose ble tatt,
-når prøven ble tatt og målt konsentrasjon. Resultatsiden viser målt
-konsentrasjon stort øverst, med analytisk variasjon (feilmargin fra
-laboratoriets kontroller). Under kommer en graf med én rad per område på en
-felles skala fra 0:
+når prøven ble tatt og målt konsentrasjon.
 
-- OUS referanseområde (alltid) og AGNP 2026 terapeutisk område
-- forventet konsentrasjon ved døgndosen (OUS og AGNP), gruppert per døgndose;
-  har begge prøvene samme døgndose, vises dette bare én gang
-- varslingsgrense (OUS), varslingsgrense (AGNP) og nivået der alvorlig/dødelig
-  forgiftning er rapportert, som smale streker med en pille (symbol, navn og tall)
+Resultatsiden starter med eventuelle advarsler. Er ny prøve over OUS sin
+varslingsgrense, vises et rødt banner øverst. Er den på nivå der alvorlig eller
+dødelig forgiftning er rapportert, er banneret mørkt og fylt med en sterk
+advarsel om at pasienten kan være i fare. Forrige prøve gir ikke banner.
 
-Prøven vises som en prikk med feilmargin og en loddrett strek gjennom radene.
-Ved sammenligning har ny og forrige prøve hver sin markør. Hvilke områder og
-grenser som vises velges under «Visningsvalg», og valget huskes. Overskredne
-grenser vises alltid. Grenser som ligger langt utenfor det viktige området
-vises som piller under grafen i stedet for å presse sammen skalaen. Når et område gjelder
-et annet stoff enn det som er målt (f.eks. AGNP for mianserin alene), vises det
-i en egen graf med sin egen målte verdi. Områder som ikke passer med
-prøvetidspunktet er skravert og merket. Forklaringer åpnes fra de små
-«?»-knappene til høyre for hver etikett og fra grensepillene (pek eller trykk),
-og vises i en boble over eller under etter hvor det er plass.
+Deretter kommer standardvisningen, som bare viser det prøvene er gyldige til å
+sammenlignes mot:
+
+- en enkel tabell med én rad per prøve (eldste øverst): steady state,
+  referanseområde (OUS) og terapeutisk område (AGNP). Hver sammenligning er
+  «Innenfor», «Over», «Under» eller «Kan ikke vurderes» med kort grunn
+  (prøvetidspunktet passer ikke eller steady state er ikke sikkert nådd)
+- en enkel figur med én linje: referanseområdet og det terapeutiske området
+  (bare når minst én prøve er gyldig for dem), OUS sin varslingsgrense som rødt
+  felt, og prøvene som prikker med verdien over. Ligger varslingsgrensen langt
+  unna, vises et brudd i linjen
+
+Under standardvisningen ligger «Detaljert visning» i en skuff som åpnes med et
+trykk. Den viser alle områder og grenser i én rad per område uten akse:
+referanseområde, terapeutisk område, forventet konsentrasjon ved døgndosen (OUS
+og AGNP, gruppert per døgndose; samme døgndose vises én gang), varslingsgrensene
+og nivået for alvorlig/dødelig forgiftning som piller. Områder som ikke passer
+med prøven er skravert og merket. Når et område gjelder et annet stoff enn det
+som er målt (f.eks. AGNP for mianserin alene), vises det i en egen graf.
+Forklaringer åpnes fra «?»-knappene og grensepillene (pek eller trykk).
 
 Skjemaet er delt i rolige kort som vises etter hverandre når legemiddel er valgt:
 
@@ -51,17 +57,16 @@ Beregningen vises ikke når siste inntak avviker mer enn én time fra planen,
 når steady state trolig ikke er nådd, eller når prøven er tatt for tidlig eller
 for sent i forhold til dosen.
 
-**Tolkningsgrunnlaget vurderes først.** Er prøven tatt utenfor anbefalt tid,
-eller er steady state ikke sikkert nådd, vises kortet «Begrenset
-tolkningsgrunnlag» før grafen. Kortet forklarer hva som ikke er oppfylt, for
-hvilken prøve og hvilke områder. Brukeren kan gå tilbake eller velge «Jeg
-forstår – vis likevel». Etter det står et varsel over grafen, berørte områder er
-skravert, og berørte vurderingsbokser viser «Kan ikke vurderes direkte».
-Bekreftelsen gjelder bare den aktuelle prøven og må gjøres på nytt hvis
-opplysningene endres. Målt konsentrasjon og overskridelser av ringe-, toksisk-
-og varslingsgrenser vises alltid, også før bekreftelsen.
+**Tolkningsgrunnlaget vurderes først.** Er prøven tatt utenfor anbefalt tid for
+OUS-områdene, eller er steady state ikke sikkert nådd, åpnes vinduet «Begrenset
+tolkningsgrunnlag» når man trykker «Vis resultat». Vinduet forklarer hva som
+ikke er oppfylt, for hvilken prøve og hvilke områder. Brukeren kan gå tilbake
+til skjemaet eller velge «Jeg forstår – vis likevel». Passer tidspunktet bare
+ikke med AGNP sitt terapeutiske område, kommer ikke vinduet; tabellen viser da
+«Kan ikke vurderes» for det området. Bekreftelsen må gjøres på nytt hvis
+opplysningene endres.
 
-Under grafen kommer vurderingen som fargede bokser (prøvetidspunkt,
+Under konsentrasjonskortet kommer vurderingen som fargede bokser (prøvetidspunkt,
 referanseområde, dose, toksisitet, steady state og eventuelt metabolitt/morstoff).
 Grønn betyr «i tråd med forventet», gul at noe bør vurderes, rød toksisk område
 eller prøvetidspunkt som ikke kan tolkes, og grå at det ikke kan vurderes.
