@@ -30,7 +30,7 @@
       ssDays: "{d} døgn før prøvetaking", ssExp: "steady state ventes etter {s} døgn",
       planH: "Doseringsplan", doseLbl: "Dose", clockLbl: "Klokkeslett", addDose: "Legg til dose", removeDose: "Fjern dose", dailyDose: "Døgndose",
       railDose: "Dose", railSample: "Prøvetaking", planFirst: "Fyll inn dose og klokkeslett i planen først.", planEmpty: "Ingen doser fylt inn",
-      lastH: "Siste dose tatt", lastDayLbl: "Dag for siste dose", dayBefore: "Dagen før", sameDayL: "Samme dag", dayHint: "Regnet fra prøvetakingsdatoen.",
+      lastH: "Siste dose tatt", lastDayLbl: "Dag for siste dose", dayBefore: "Dagen før prøvetakingen", sameDayL: "Samme dag som prøvetakingen",
       otherTime: "Tatt på et annet tidspunkt?", usePlan: "Bruk planlagt tidspunkt", actualLbl: "Faktisk siste inntak", actualHint: "Endrer ikke doseringsplanen.",
       depotProduct: "Depotpreparat", depotOther: "Annet depotpreparat", depotDose: "Dose per injeksjon", interval: "Intervall mellom injeksjoner", days: "dager",
       stdInterval: "Vanlig intervall er {n} dager.", lastInj: "Siste injeksjon", otherDose: "Annen dose", sugg: "Vanlige doser", injDate: "Dato for siste injeksjon",
@@ -218,7 +218,7 @@
       ssDays: "{d} days before sampling", ssExp: "steady state expected after {s} days",
       planH: "Dosing schedule", doseLbl: "Dose", clockLbl: "Time", addDose: "Add dose", removeDose: "Remove dose", dailyDose: "Daily dose",
       railDose: "Dose", railSample: "Sampling", planFirst: "Enter dose and time in the schedule first.", planEmpty: "No doses entered",
-      lastH: "Last dose taken", lastDayLbl: "Day of last dose", dayBefore: "Day before", sameDayL: "Same day", dayHint: "Relative to the sampling date.",
+      lastH: "Last dose taken", lastDayLbl: "Day of last dose", dayBefore: "Day before sampling", sameDayL: "Same day as sampling",
       otherTime: "Taken at a different time?", usePlan: "Use scheduled time", actualLbl: "Actual last intake", actualHint: "Does not change the dosing schedule.",
       depotProduct: "Depot product", depotOther: "Other depot product", depotDose: "Dose per injection", interval: "Injection interval", days: "days",
       stdInterval: "The usual interval is {n} days.", lastInj: "Last injection", otherDose: "Other dose", sugg: "Common doses", injDate: "Date of last injection",
@@ -1022,7 +1022,7 @@
     if (!s.actualOn) {
       h += '<div class="field">' + seg("", t("lastDayLbl"), [
         { act: "sameDay", v: 0, on: !s.sameDay, html: t("dayBefore") },
-        { act: "sameDay", v: 1, on: !!s.sameDay, html: t("sameDayL") }]) + '<p class="hint">' + t("dayHint") + "</p></div>" +
+        { act: "sameDay", v: 1, on: !!s.sameDay, html: t("sameDayL") }]) + "</div>" +
         '<button type="button" class="link-btn quiet" data-act="actual" data-v="1">' + t("otherTime") + "</button>";
     } else {
       h += '<div class="actual-box"><div class="actual-head"><span class="lbl">' + t("actualLbl") + '</span><button type="button" class="link-btn quiet" data-act="actual" data-v="0">' + t("usePlan") + "</button></div>" +
