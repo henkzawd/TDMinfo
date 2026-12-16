@@ -13,13 +13,17 @@ Deretter kommer standardvisningen, som bare viser det prøvene er gyldige til å
 sammenlignes mot:
 
 - en enkel tabell med én rad per prøve (eldste øverst): steady state,
-  referanseområde (OUS) og terapeutisk område (AGNP). Hver sammenligning er
-  «Innenfor», «Over», «Under» eller «Kan ikke vurderes» med kort grunn
-  (prøvetidspunktet passer ikke eller steady state er ikke sikkert nådd)
+  referanseområde (OUS), terapeutisk område (AGNP) og toksisitet. Hver
+  sammenligning er «Innenfor», «Over», «Under» eller «Kan ikke vurderes» med
+  kort grunn (prøvetidspunktet passer ikke eller steady state er ikke sikkert
+  nådd). Toksisitet er «Under varslingsgrensen», «Over varslingsgrensen» eller
+  «Kan være toksisk» (fra OUS sitt toksiske område eller nivået der alvorlig
+  eller dødelig forgiftning er rapportert, det som er lavest)
 - en enkel figur med én linje: referanseområdet og det terapeutiske området
   (bare når minst én prøve er gyldig for dem), OUS sin varslingsgrense som rødt
   felt, og prøvene som prikker med verdien over. Ligger varslingsgrensen langt
-  unna, vises et brudd i linjen
+  unna, vises et brudd i linjen. Ligger nivået for alvorlig/dødelig forgiftning
+  utenfor det viste området, tones linjen ut mot høyre
 
 Under standardvisningen ligger «Detaljert visning» i en skuff som åpnes med et
 trykk. Den viser alle områder og grenser i én rad per område uten akse:
@@ -59,8 +63,8 @@ for sent i forhold til dosen.
 
 **Tolkningsgrunnlaget vurderes først.** Er prøven tatt utenfor anbefalt tid for
 OUS-områdene, eller er steady state ikke sikkert nådd, åpnes vinduet «Begrenset
-tolkningsgrunnlag» når man trykker «Vis resultat». Vinduet forklarer hva som
-ikke er oppfylt, for hvilken prøve og hvilke områder. Brukeren kan gå tilbake
+vurderingsgrunnlag» når man trykker «Vis resultat». Vinduet sier kort hvilke
+prøver som ikke kan vurderes mot hvilke områder, og hvorfor. Brukeren kan gå tilbake
 til skjemaet eller velge «Jeg forstår – vis likevel». Passer tidspunktet bare
 ikke med AGNP sitt terapeutiske område, kommer ikke vinduet; tabellen viser da
 «Kan ikke vurderes» for det området. Bekreftelsen må gjøres på nytt hvis
